@@ -32,5 +32,5 @@ addEventListener('message',e=>{if(e.source!==f.contentWindow||!e.data)return;con
   if(d.ok==='link'&&/^(https?:|mailto:)/.test(d.href)){const a=document.createElement('a');a.href=d.href;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
 });
 addEventListener('resize',fit);fit();
-f.src=PAGES.includes(location.hash.slice(1))?location.hash.slice(1)+'.html':'site.html'+(/^#[a-z]+$/.test(location.hash)?location.hash:'');
+f.src=PAGES.includes(location.hash.slice(1))?location.hash.slice(1)+'.html':'site.html'+(new URLSearchParams(location.search).has('tour')?'?tour':'')+(/^#[a-z]+$/.test(location.hash)?location.hash:'');
 </script></body></html>

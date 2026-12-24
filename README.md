@@ -37,6 +37,10 @@ The same code runs in two ways, depending on `web/js/config.js`.
 - Direct import from Tabbycat. Results come in as a CSV file.
 - Automatic deletion of old sign-ups.
 
+## The guide
+
+The "Guide" button on every page opens five short chapters that point at things on the real page. Add `?tour` to the address to open it straight away. The text is in `js/tour.js`. It switches itself off once a database is connected, because it describes the trial.
+
 ## The tournament app
 
 It is a trial. Nothing is connected to Tabbycat, and the tournament lives in your browser. Open it in two windows of the same browser to be two people at once. The rules are in `js/app-demo.js`, the screens in `js/app.js`.
