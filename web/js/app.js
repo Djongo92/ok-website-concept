@@ -3,7 +3,7 @@
   const KEY = 'ok-app-demo', $ = s => document.querySelector(s);
   const get = (st, k) => { try { return st.getItem(k) } catch (e) { return null } }, put = (st, k, v) => { try { st.setItem(k, v) } catch (e) {} };
   let sr = get(localStorage, 'ok-lang') === 'sr', S = load(), role = new URLSearchParams(location.search).get('role') || get(sessionStorage, 'ok-app-role') || '', tab = '', open = null, inbox = false, toastT = 0;
-  let step = 'room', tick = { speech: 0, sec: 0, run: false }, guide = {}, picked = null, find = '', stars = 0, solo = { side: null, m: 0, sec: 0, run: false };
+  let step = 'room', tick = { speech: 0, sec: 0, run: false }, guide = {}, picked = null, find = '', stars = 0;
   const T = (en, s) => sr ? s : en, P = x => x[sr ? 1 : 0], esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v, d = 1) => sr ? v.toFixed(d).replace('.', ',') : v.toFixed(d), mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   function load() { try { const s = JSON.parse(get(localStorage, KEY)); if (s && s.v === 1) return s } catch (e) {} return Demo.fresh() }
@@ -91,12 +91,6 @@
       now: () => h1(T('Which debate to watch?', 'Koju debatu da gledaš?')) + motionCard(S.round) + (drawn() ? `<label class="f">${T('Find a team', 'Pronađi tim')}<input id="find" data-find value="${esc(find)}" placeholder="Dunav" autocomplete="off"></label><div id="found" style="display:grid;gap:14px">${found()}</div>` : wait(T('The next draw isn’t out yet', 'Sledeći žreb još nije objavljen'))),
       day: () => h1(T('Day plan', 'Raspored')) + plan(),
       table: () => h1(T('Results', 'Rezultati')) + (breakCard() || '') + (S.phase === 'released' ? standTable(32) + card(h2(T('Best speakers', 'Najbolji govornici')), ...Demo.speakers(S).slice(0, 5).map((p, i) => row(`${i + 1}. ${p.name}`, p.team, st(num(p.avg))))) : wait(T('Results come out with the full tab', 'Rezultati izlaze sa celim tabom')))
-    },
-    home: {
-      tabs: [['now', 'Practise', 'Vežbaj'], ['cal', 'Calendar', 'Kalendar'], ['learn', 'Learn', 'Nauči']],
-      now() { const x = Demo.MOTIONS[solo.m], over = solo.sec >= 435; return `<section class="c" style="background:var(--sun)"><span>${T('Practice motion', 'Teza za vežbu')}</span><h1>${P(x)}</h1><div class="g2">${btn('side', T('Give me a side', 'Daj mi stranu'), '', 'l s')}${btn('another', T('Another one', 'Druga teza'), '', 'l s')}</div></section>` + (solo.side === null ? '' : card(h2(solo.side ? T('You’re against it', 'Ti si protiv') : T('You’re for it', 'Ti si za')), m(T('Take 15 minutes with pen and paper, then speak for seven.', 'Pripremaj se 15 minuta na papiru, pa govori sedam.')))) + `<div class="clock" data-solo>${mmss(solo.sec)}</div>` + `<p class="ctr"><b data-solozone>${P(zone(solo.sec)[0])}</b></p>` + `<div class="g2">${btn('solorun', solo.run ? T('Pause', 'Pauza') : T('Start speaking', 'Počni govor'))}${btn('soloreset', T('Reset', 'Vrati na nulu'), '', 'l')}</div>` },
-      cal: () => h1(T('The OK circuit', 'OK turniri')) + m(T('Usual timing. Check the dates with the organisers.', 'Uobičajeni termini. Datume proveri sa organizatorima.')) + card(...CAL.map(([n, w, d]) => row(n, P(d), st(P(w))))),
-      learn: () => learn()
     }
   };
   const GUIDE = [['Say the ranking clearly, first to fourth', 'Jasno reci plasman, od prvog do četvrtog'], ['Name the main clashes', 'Navedi glavne kleševe'], ['Compare the teams on each clash', 'Uporedi timove u svakom klešu'], ['Invite short questions', 'Pozovi na kratka pitanja']];
@@ -141,7 +135,11 @@
   }
 
   /* frame */
-  const ROLES = { debater: ['Debater', 'Debater', 'Mina and Luka, team Dunav A', 'Mina i Luka, tim Dunav A'], judge: ['Judge', 'Sudija', 'Aleksa, chairs Dunav A’s room', 'Aleksa, vodi debatu tima Dunav A'], ca: ['CA team', 'CA tim', 'Motions and judges', 'Teze i sudije'], tab: ['Tab team', 'Tab tim', 'Draw, ballots and results', 'Žreb, baloti i rezultati'], org: ['Organiser', 'Organizator', 'Tasks, schedule and entries', 'Zadaci, raspored i prijave'], guest: ['Just watching', 'Samo gledam', 'Rooms, schedule and results', 'Sale, raspored i rezultati'], home: ['Between tournaments', 'Između turnira', 'Practice, calendar and tips', 'Vežba, kalendar i saveti'] };
+  const ROLES = { debater: ['Debater', 'Debater', 'Mina and Luka, team Dunav A', 'Mina i Luka, tim Dunav A'], judge: ['Judge', 'Sudija', 'Aleksa, chairs Dunav A’s room', 'Aleksa, vodi debatu tima Dunav A'], ca: ['CA team', 'CA tim', 'Motions and judges', 'Teze i sudije'], tab: ['Tab team', 'Tab tim', 'Draw, ballots and results', 'Žreb, baloti i rezultati'], org: ['Organiser', 'Organizator', 'Tasks, schedule and entries', 'Zadaci, raspored i prijave'], guest: ['Just watching', 'Samo gledam', 'Rooms, schedule and results', 'Sale, raspored i rezultati'], home: ['Practice', 'Vežba', 'On your own or as a team, between tournaments', 'Individualno ili u timu, između turnira'] };
+  const prepTime = s => mmss(Math.ceil(Math.max(0, 900 - s)));
+  const practice = PracticeScreens({ T, P, esc, btn, card, h1, h2, m, row, st, mmss, zone, prepTime, toast, draw: top => draw(top), get: k => get(localStorage, k), put: (k, v) => put(localStorage, k, v), go: k => A.go(k), positions: Demo.POS,
+    extra: () => learn() + card(h2(T('The OK circuit', 'OK turniri')), m(T('Usual timing. Check the dates with the organisers.', 'Uobičajeni termini. Datume proveri sa organizatorima.')), ...CAL.map(([n, w, d]) => row(n, P(d), st(P(w))))) });
+  V.home = practice.screens;
   const roleName = r => T(ROLES[r][0], ROLES[r][1]), forMe = x => role !== 'home' && (x.to === 'all' || x.to === role), unread = () => S.msgs.filter(x => forMe(x) && x.id > (S.seen[role] || 0)).length;
   const VIA = { Tabbycat: ['App to Tabbycat', 'Aplikacija → Tabbycat'], 'OK helper': ['Through the OK helper', 'Preko OK servisa'], phone: ['Stays on the phone', 'Ostaje na telefonu'] };
   function draw(top) {
@@ -150,16 +148,16 @@
     const refocus = () => { if (box) ($(`#${box} ${keep || 'nothing'}`) || $('#phone')).focus({ preventScroll: true }) };
     document.documentElement.lang = sr ? 'sr-Latn' : 'en'; document.title = sr ? 'Otvorena komunikacija: predlog aplikacije za turnire' : 'Otvorena komunikacija: tournament app concept';
     $('#left').setAttribute('aria-label', T('Who you are and what happens next', 'Ko si i šta sledi')); $('#right').setAttribute('aria-label', T('Behind the scenes', 'Iza kulisa')); $('#phone').setAttribute('aria-label', T('The app', 'Aplikacija'));
-    $('#note').textContent = T('Trial app. Every person, team and result is invented, and nothing leaves your browser.', 'Probna aplikacija. Svi ljudi, timovi i rezultati su izmišljeni i ništa ne napušta tvoj pregledač.');
+    $('#note').textContent = role === 'home' ? T('Trial app. What you write in Practice stays in this browser.', 'Probna aplikacija. Ono što upišeš u Vežbi ostaje u ovom pregledaču.') : T('Trial app. Every person, team and result is invented, and nothing leaves your browser.', 'Probna aplikacija. Svi ljudi, timovi i rezultati su izmišljeni i ništa ne napušta tvoj pregledač.');
     $('#top').innerHTML = `<a href="site.html">${T('Back to the website', 'Nazad na sajt')}</a><a href="how.html#app">${T('How it works', 'Kako radi')}</a><span class="sp"></span><button class="lang" data-a="lang" data-k="">${sr ? 'English' : 'Srpski'}</button>`;
     const n = Demo.next(S), jump = n.role && n.role !== role;
-    $('#left').innerHTML = `<h1>${T('One tournament, every phone.', 'Jedan turnir, svi telefoni.')}</h1><p class="intro">${T('Pick who you are. What you do shows up for everyone else: send a ballot as the judge, then look at it as the tab team.', 'Izaberi ko si. Ono što uradiš vide i ostali: pošalji balot kao sudija, pa ga pogledaj kao tab tim.')}</p><div class="roles" role="group" aria-label="${T('Who you are', 'Ko si')}">${Object.keys(ROLES).map(r => `<button data-a="role" data-k="${r}" aria-pressed="${r === role}">${roleName(r)}<span>${T(ROLES[r][2], ROLES[r][3])}</span></button>`).join('')}</div><label class="f rolesel">${T('Who are you?', 'Ko si?')}<select id="rolesel" data-role><option value="">${T('Choose', 'Izaberi')}</option>${Object.keys(ROLES).map(r => `<option value="${r}"${r === role ? ' selected' : ''}>${roleName(r)}</option>`).join('')}</select></label><div class="next" aria-live="polite"><span>${T('What happens next', 'Šta sledi')}${n.role ? ': ' + roleName(n.role) : ''}</span><b>${P(n.t)}</b><div style="display:flex;flex-wrap:wrap;gap:8px">${jump ? btn('role', T('Be the ', 'Uloga: ') + roleName(n.role).replace(/^./, c => sr || n.role === 'ca' ? c : c.toLowerCase()), n.role, 'l s') : ''}${n.run ? btn('skip', T('Do it for me', 'Uradi umesto mene'), '', 'l s') : ''}${S.phase === 'released' ? btn('reset', T('Play again', 'Igraj ponovo'), '', 'l s') : ''}</div></div>`;
-    $('#right').innerHTML = `<h2>${T('Behind the scenes', 'Iza kulisa')}</h2><ul class="log">${S.log.slice(0, 6).map(x => `<li><b>${P(VIA[x.via])}</b>${esc(P(x.t))}</li>`).join('')}</ul><p class="m">${T('In the real app Tabbycat would keep the results, as it does now.', 'U pravoj aplikaciji rezultate bi čuvao Tabbycat, kao i sada.')} <a href="how.html#app">${T('See how it connects', 'Pogledaj kako je povezano')}</a></p>${btn('reset', T('Start the tournament over', 'Počni turnir ispočetka'), '', 'l s')}`;
+    $('#left').innerHTML = `<h1>${T('One tournament, every phone.', 'Jedan turnir, svi telefoni.')}</h1><p class="intro">${T('Pick who you are. What you do shows up for everyone else: send a ballot as the judge, then look at it as the tab team.', 'Izaberi ko si. Ono što uradiš vide i ostali: pošalji balot kao sudija, pa ga pogledaj kao tab tim.')}</p><div class="roles" role="group" aria-label="${T('Who you are', 'Ko si')}">${Object.keys(ROLES).map(r => `<button data-a="role" data-k="${r}" aria-pressed="${r === role}">${roleName(r)}<span>${T(ROLES[r][2], ROLES[r][3])}</span></button>`).join('')}</div><label class="f rolesel">${T('Who are you?', 'Ko si?')}<select id="rolesel" data-role><option value="">${T('Choose', 'Izaberi')}</option>${Object.keys(ROLES).map(r => `<option value="${r}"${r === role ? ' selected' : ''}>${roleName(r)}</option>`).join('')}</select></label><div class="next" aria-live="polite">${role === 'home' ? practice.next() : `<span>${T('What happens next', 'Šta sledi')}${n.role ? ': ' + roleName(n.role) : ''}</span><b>${P(n.t)}</b><div style="display:flex;flex-wrap:wrap;gap:8px">${jump ? btn('role', T('Be the ', 'Uloga: ') + roleName(n.role).replace(/^./, c => sr || n.role === 'ca' ? c : c.toLowerCase()), n.role, 'l s') : ''}${n.run ? btn('skip', T('Do it for me', 'Uradi umesto mene'), '', 'l s') : ''}${S.phase === 'released' ? btn('reset', T('Play again', 'Igraj ponovo'), '', 'l s') : ''}</div>`}</div>`;
+    $('#right').innerHTML = role === 'home' ? practice.aside() : `<h2>${T('Behind the scenes', 'Iza kulisa')}</h2><ul class="log">${S.log.slice(0, 6).map(x => `<li><b>${P(VIA[x.via])}</b>${esc(P(x.t))}</li>`).join('')}</ul><p class="m">${T('In the real app Tabbycat would keep the results, as it does now.', 'U pravoj aplikaciji rezultate bi čuvao Tabbycat, kao i sada.')} <a href="how.html#app">${T('See how it connects', 'Pogledaj kako je povezano')}</a></p>${btn('reset', T('Start the tournament over', 'Počni turnir ispočetka'), '', 'l s')}`;
     const ph = $('#phone');
     if (!V[role]) { ph.innerHTML = `<div class="view dark" style="background:var(--teal);padding:36px 22px">${`<h1 style="font-size:2.7rem;line-height:1">${T('Your tournament, one tap away.', 'Tvoj turnir na jedan dodir.')}</h1>`}<p>${T('At a real tournament you’d scan the code on your badge. Here, pick who you are.', 'Na pravom turniru skeniraš kod sa bedža. Ovde izaberi ko si.')}</p><div class="grow"></div>${Object.keys(ROLES).map(r => btn('role', roleName(r), r, r === 'judge' ? '' : 'l')).join('')}</div>`; refocus(); return }
     const v = V[role]; if (!v.tabs.some(t => t[0] === tab)) tab = 'now';
     const u = unread(), list = S.msgs.filter(forMe), r = inbox ? h1(T('Messages', 'Poruke')) + (list.length ? card(...list.map(x => row(esc(P(x.t)), '', ''))) : m(T('No messages yet.', 'Još nema poruka.'))) + btn('bell', T('Close', 'Zatvori'), '', 'l') : v[tab](), o = typeof r === 'string' ? { h: r } : r;
-    ph.innerHTML = `<header><span>${roleName(role)}</span>${role === 'home' ? '' : `<span style="text-align:right">${T('Round', 'Runda')} ${S.round} ${T('of', 'od')} ${Demo.LAST}</span><button class="bell" data-a="bell" data-k="" aria-label="${T('Messages', 'Poruke')}, ${u} ${T('new', 'novih')}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20a2 2 0 0 0 4 0"/></svg>${u ? `<i>${u}</i>` : ''}</button>`}</header><div class="view ${o.dark ? 'dark' : ''} ${o.z || ''}">${o.h}</div><nav class="tabs" aria-label="${T('Sections', 'Delovi')}">${v.tabs.map(([k, en, s]) => `<button data-a="go" data-k="${k}"${k === tab && !inbox ? ' aria-current="page"' : ''}>${T(en, s)}</button>`).join('')}</nav>`;
+    ph.innerHTML = `<header><span>${roleName(role)}</span>${role === 'home' ? `<span style="text-align:right">${practice.status()}</span>` : `<span style="text-align:right">${T('Round', 'Runda')} ${S.round} ${T('of', 'od')} ${Demo.LAST}</span><button class="bell" data-a="bell" data-k="" aria-label="${T('Messages', 'Poruke')}, ${u} ${T('new', 'novih')}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20a2 2 0 0 0 4 0"/></svg>${u ? `<i>${u}</i>` : ''}</button>`}</header><div class="view ${o.dark ? 'dark' : ''} ${o.z || ''}">${o.h}</div><nav class="tabs" aria-label="${T('Sections', 'Delovi')}">${v.tabs.map(([k, en, s]) => `<button data-a="go" data-k="${k}"${k === tab && !inbox ? ' aria-current="page"' : ''}>${T(en, s)}</button>`).join('')}</nav>`;
     if (top) { $('.view').scrollTop = 0; ph.focus({ preventScroll: true }) } else { $('.view').scrollTop = y; refocus() }
     const w = $('.view'); if (w.scrollHeight > w.clientHeight + 1) w.tabIndex = 0;
   }
@@ -173,13 +171,13 @@
   const fresh = () => { step = 'room'; tick = { speech: 0, sec: 0, run: false }; guide = {}; stars = 0; open = null; picked = null };
   const A = {
     lang() { sr = !sr; put(localStorage, 'ok-lang', sr ? 'sr' : 'en'); draw() },
-    role(k) { role = k; put(sessionStorage, 'ok-app-role', k); tab = 'now'; open = null; inbox = false; draw(true); if (matchMedia('(max-width:820px)').matches) $('#phone').scrollIntoView() },
-    go(k) { tab = k; open = null; inbox = false; draw(true) },
+    role(k) { role = k; put(sessionStorage, 'ok-app-role', k); tab = 'now'; open = null; inbox = false; practice.leave(); draw(true); if (matchMedia('(max-width:820px)').matches) $('#phone').scrollIntoView() },
+    go(k) { tab = k; open = null; inbox = false; practice.leave(); draw(true) },
     bell() { inbox = !inbox; if (inbox) act(s => { s.seen[role] = s.ids }, true); else draw(true) },
     skip() { act(s => { const n = Demo.next(s); n.run && n.run(s) }) },
     reset() { S = Demo.fresh(); save(); fresh(); inbox = false; draw(true) },
     step(k) { step = k; draw(true) }, start() { step = 'timer'; act(Demo.startDebate, true) },
-    run() { tick.run = !tick.run; draw() }, jump(k) { tick.sec = k * 60; draw() },
+    run() { tick.run = !tick.run; tick.at = Date.now(); draw() }, jump(k) { tick.sec = k * 60; draw() },
     speech() { if (tick.speech < 7) tick = { speech: tick.speech + 1, sec: 0, run: false }; else { tick.run = false; step = 'ballot' } draw(true) },
     rank(k) { const [i, n] = k.split('-').map(Number); act(s => { s.draft.rank[i] = n }) },
     score(k) { const [i, p, d] = k.split('-'); act(s => { const v = s.draft.scores[i]; v[p] = Math.max(50, Math.min(100, v[p] + (d === 'p' ? 1 : -1))) }) },
@@ -193,19 +191,30 @@
     here(k) { act(s => { s.here[k] = !s.here[k] }) }, task(k) { act(s => { const t = s.tasks.find(x => x.id === k); t.done = !t.done }) }, paid(k) { act(s => { s.paid[k] = !s.paid[k] }) },
     shift(k) { act(s => { s.delay = Math.max(0, s.delay + +k); Demo.say(s, 'all', s.delay ? `The schedule is ${s.delay} minutes behind.` : 'We’re back on schedule.', s.delay ? `Raspored kasni ${s.delay} minuta.` : 'Raspored je opet po planu.'); Demo.log(s, 'OK helper', 'New times sent to every phone', 'Nova vremena poslata na sve telefone') }) },
     stars(k) { stars = +k; draw() }, rate() { const n = stars; stars = 0; act(s => Demo.rate(s, n)) }, quick(k) { $('#msg').value = k; $('#msg').focus() },
-    side() { solo.side = Math.random() < .5 ? 1 : 0; draw() }, another() { solo = { side: null, m: (solo.m + 1) % Demo.MOTIONS.length, sec: 0, run: false }; draw() }, solorun() { solo.run = !solo.run; draw() }, soloreset() { solo.sec = 0; solo.run = false; draw() }
+    ...practice.actions
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.k) });
-  document.addEventListener('change', e => { if (e.target.matches('[data-role]')) A.role(e.target.value); if (e.target.matches('[data-motion]')) { const v = e.target.value.trim(), i = +e.target.dataset.motion; act(s => { if (v && !s.motions[i].out) s.motions[i].t = [v, v] }) } });
+  document.addEventListener('change', e => { if (role === 'home') practice.change(e.target); if (e.target.matches('[data-role]')) A.role(e.target.value); if (e.target.matches('[data-motion]')) { const v = e.target.value.trim(), i = +e.target.dataset.motion; act(s => { if (v && !s.motions[i].out) s.motions[i].t = [v, v] }) } });
   document.addEventListener('input', e => { if (e.target.matches('[data-find]')) { find = e.target.value.trim(); $('#found').innerHTML = found() } });
-  document.addEventListener('submit', e => { e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)), t = v.t.trim(); if (!t) return; document.activeElement.blur(); if (f.dataset.f === 'task') act(s => { s.tasks.push({ id: 't' + Date.now(), t: [t, t], who: v.who.trim(), done: false }) }); else act(s => { Demo.say(s, v.to, t); Demo.log(s, 'OK helper', 'Message sent to the phones', 'Poruka poslata na telefone') }, true); });
-  addEventListener('storage', e => { if (e.key === KEY && !typing()) { const last = S.ids, r = S.round; S = load(); if (S.round !== r) fresh(); draw(); const x = S.msgs[0]; if (x && x.id > last && forMe(x)) toast(P(x.t)) } });
+  document.addEventListener('submit', e => { e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)); if (practice.forms[f.dataset.f]) { document.activeElement.blur(); practice.forms[f.dataset.f](v); return } const t = v.t.trim(); if (!t) return; document.activeElement.blur(); if (f.dataset.f === 'task') act(s => { s.tasks.push({ id: 't' + Date.now(), t: [t, t], who: v.who.trim(), done: false }) }); else act(s => { Demo.say(s, v.to, t); Demo.log(s, 'OK helper', 'Message sent to the phones', 'Poruka poslata na telefone') }, true); });
+  addEventListener('storage', e => { if (e.key === practice.KEY && role === 'home' && !typing()) practice.reload(); if (e.key === KEY && !typing()) { const last = S.ids, r = S.round; S = load(); if (S.round !== r) fresh(); draw(); const x = S.msgs[0]; if (x && x.id > last && forMe(x)) toast(P(x.t)) } });
   const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !!document.activeElement.closest('#phone');
+  // Keep the screen on while a clock runs, where the browser allows it.
+  let lock = null, asking = false;
+  function awake(on) {
+    if (on && !lock && !asking && !document.hidden && navigator.wakeLock) { asking = true; navigator.wakeLock.request('screen').then(l => { lock = l; l.addEventListener('release', () => { lock = null }) }).catch(() => {}).finally(() => { asking = false }) }
+    else if (!on && lock) { lock.release().catch(() => {}); lock = null }
+  }
   let beat = 0;
   setInterval(() => {
-    const clock = (o, sel, z) => { if (!o.run) return; const before = zone(o.sec); o.sec++; const after = zone(o.sec); if (before[0] !== after[0] && before[0][0] !== after[0][0]) { try { navigator.vibrate?.(200) } catch (e) {} draw() } else { const el = $(sel); if (el) el.textContent = mmss(o.sec); if (o.sec % 60 === 0) draw() } };
-    clock(tick, '[data-tick]'); clock(solo, '[data-solo]'); const p = $('[data-prep]'); if (p) p.textContent = prep();
-    if (++beat % 3 === 0 && !document.hidden && !typing() && S.phase === 'debate' && S.rooms.some(x => x.st === 'reminded' || (x.st === 'waiting' && x.judge !== Demo.ME.judge))) act(s => Demo.arrive(s));
+    // Goes by the real time that has passed, because phones slow a page down when the screen locks.
+    const clock = (o, sel, show = mmss) => {
+      if (!o.run) return; const now = Date.now(), before = o.sec; o.sec += (now - (o.at || now)) / 1000; o.at = now;
+      const zoned = show === mmss, turn = zoned && zone(before)[0][0] !== zone(o.sec)[0][0]; if (turn) try { navigator.vibrate?.(200) } catch (e) {}
+      if (turn || (zoned && Math.floor(before / 60) !== Math.floor(o.sec / 60))) draw(); else { const el = $(sel); if (el) el.textContent = show(o.sec) }
+    };
+    clock(tick, '[data-tick]'); clock(...practice.clock()); practice.prepOver(); awake(tick.run || practice.clock()[0].run); const p = $('[data-prep]'); if (p) p.textContent = prep();
+    if (++beat % 3 === 0 && role !== 'home' && !document.hidden && !typing() && S.phase === 'debate' && S.rooms.some(x => x.st === 'reminded' || (x.st === 'waiting' && x.judge !== Demo.ME.judge))) act(s => Demo.arrive(s));
   }, 1000);
   if (parent !== window) parent.postMessage({ ok: 'ready', page: 'app' }, '*');
   // A link can open a role with ?role=judge. After that, reloading keeps whichever role you switched to.

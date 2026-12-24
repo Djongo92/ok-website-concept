@@ -41,6 +41,8 @@ The same code runs in two ways, depending on `web/js/config.js`.
 
 It is a trial. Nothing is connected to Tabbycat, and the tournament lives in your browser. Open it in two windows of the same browser to be two people at once. The rules are in `js/app-demo.js`, the screens in `js/app.js`.
 
+**Practice** in the same app is for the time between tournaments: timed speeches, a log, and team prep for a big competition. The rules, topics and motions are in `js/practice.js`, the screens in `js/app-practice.js`. What people write stays in their browser.
+
 ## Folders
 
 - `web/`: the pages. No build step. `js/portal.js` holds the sections, `js/portal-forms.js` the forms, `js/store.js` saving and loading, `js/sr.js` the Serbian text.

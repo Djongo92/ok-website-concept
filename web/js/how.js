@@ -32,6 +32,13 @@
       ['demo', ['Do the places and scores match?', 'Da li se plasman i poeni slažu?'], ['The ballot goes to the tab team and the decision guide opens.', 'Balot ide tab timu i otvara se vodič za odluku.'], ['The app says what to fix.', 'Aplikacija kaže šta treba ispraviti.']],
       ['demo', ['Tab team', 'Tab tim'], ['Confirms the ballots, reminds late judges and draws the next round.', 'Potvrđuje balote, podseća one koji kasne i izvlači sledeću rundu.']],
       ['later', ['Tabbycat', 'Tabbycat'], ['Holds the real draw and ballots. The trial only pretends to.', 'Čuva pravi žreb i balote. Proba se samo pretvara da to radi.']]] },
+    { t: ['A pair prepares for a big competition', 'Tim se sprema za veliko takmičenje'], s: [
+      ['demo', ['The pair', 'Tim'], ['Opens “Practice” in the app, then picks the competition and splits the topics.', 'Otvara „Vežbu“ u aplikaciji, bira takmičenje i deli teme.']],
+      ['demo', ['Each debater', 'Svako za sebe'], ['Practises speeches, starting with the position they’ve used least.', 'Vežba govore, počevši od pozicije koju najređe koristi.']],
+      ['demo', ['The pair', 'Tim'], ['Does practice debates and writes down what the judge said.', 'Igra debate za vežbu i zapisuje komentare sudije.']],
+      ['demo', ['Has the same comment come up three times?', 'Da li se isti komentar ponovio tri puta?'], ['It goes to the top of the list, with an exercise.', 'Ide na vrh liste, uz vežbu.'], ['Practice goes on as planned.', 'Vežba ide po planu.']],
+      ['db', ['Two phones', 'Dva telefona'], ['Both partners see the same plan, and can invite a coach.', 'Oba partnera vide isti plan i mogu da pozovu trenera.']],
+      ['later', ['Members area', 'Članski deo'], ['Real tournament scores choose what to practise.', 'Pravi rezultati sa turnira biraju šta da se vežba.']]] },
     { t: ['Someone wants their data removed', 'Neko želi da se obrišu njegovi podaci'], s: [
       ['demo', ['Do they have a login?', 'Da li osoba ima nalog?'], ['They ask under “My data”.', 'Traži brisanje u delu „Moji podaci“.'], ['They write to OK. There’s no button for that yet.', 'Piše OK. Za to još nema dugmeta.']],
       ['demo', ['Core team', 'Uži tim'], ['Confirms the request.', 'Potvrđuje zahtev.']],
