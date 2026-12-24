@@ -9,12 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Otvorena komunikacija: tournament app concept">
 <meta property="og:description" content="A proposal for a new website and members area for Otvorena komunikacija, the Belgrade debate network. In Serbian and English. Not the official site.">
-<meta property="og:image" content="https://djongo92.github.io/ok-website-concept/images/share.jpg">
+<meta property="og:image" content="https://djongo92.github.io/ok-website-concept/images/share-app.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* The app itself is .phone. Around it: who you are, what happens next and what goes on behind the scenes. */
 :root{--ink:#0c2b38;--teal:#17647f;--sun:#f5c116;--paper:#f3f7f8;--sky:#d3e9f0;--line:#d5e2e7;--muted:#45606b;--bad:#a8321a;--good:#1f6b45;--d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Instrument Sans",system-ui,sans-serif;color-scheme:light}
@@ -50,12 +51,12 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}butt
 .bar{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:15px}.bar span{height:16px;border-radius:6px;background:#e9f1f4}.bar i{display:block;height:16px;border-radius:6px;background:var(--teal)}.bar b{text-align:right}
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}thead th{border:0;font-size:14px;color:var(--muted)}td.n,th.n{text-align:right}tr.me td{background:#fff3c9}tr.cut td{border-top:3px solid var(--sun)}
 .toast{position:absolute;left:14px;right:14px;top:84px;background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 18px;font-weight:600;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);z-index:5}
-.lang{background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 16px;font-weight:700}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.rolesel{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lang{background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 16px;font-weight:700}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.rolesel{display:none}
 @media (max-width:1080px){.stage{grid-template-columns:minmax(0,1fr) 390px}.stage>.side:last-child{grid-column:1/-1}}
 @media (max-width:820px){body{background:var(--paper)}.stage{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0}.side{padding:0 16px 16px;gap:12px}.side h1,.side .intro,.roles{display:none}.rolesel{display:grid}.stage>.side:last-child{padding-top:22px}.top{padding:2px 16px;gap:0 14px;font-size:14px;flex-wrap:nowrap;white-space:nowrap}.top .lang{padding:0 12px}.rolesel{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}.side{padding-bottom:12px;gap:10px}.next{padding:10px 14px 12px;border-radius:18px;gap:6px}.next b{font-size:1rem}.phone{border-radius:0;box-shadow:none;height:auto;min-height:calc(100svh - 60px)}.view{overflow:visible}.toast{position:fixed;top:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div class="note" id="note"></div>
+<div class="note" id="note" role="region" aria-label="Trial"></div>
 <nav class="top" id="top"></nav>
 <div class="stage"><section class="side" id="left"></section><main class="phone" id="phone" tabindex="-1"></main><section class="side" id="right"></section></div>
 <script src="js/app-demo.js"></script>

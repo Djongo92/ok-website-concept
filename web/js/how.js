@@ -43,7 +43,7 @@
   function draw() {
     document.documentElement.lang = sr ? 'sr-Latn' : 'en'; document.title = sr ? 'Otvorena komunikacija: kako radi novi sajt' : 'Otvorena komunikacija: how the new website works';
     document.querySelectorAll('[data-sr]').forEach(e => { if (e.dataset.en === undefined) e.dataset.en = e.textContent; e.textContent = sr ? e.dataset.sr : e.dataset.en });
-    const l = $('#lang'); l.textContent = sr ? 'EN' : 'SR'; l.setAttribute('aria-label', sr ? 'Switch to English' : 'Prebaci na srpski');
+    const l = $('#lang'); l.textContent = sr ? 'EN' : 'SR'; l.setAttribute('aria-label', sr ? 'EN, switch to English' : 'SR, prebaci na srpski');
     $('#pick').setAttribute('aria-label', sr ? 'Izaberi situaciju' : 'Pick a situation');
     $('#pick').innerHTML = FLOWS.map((f, i) => `<button data-i="${i}" aria-pressed="${i === at}">${P(f.t)}</button>`).join('');
     $('#key').innerHTML = Object.keys(STATE).map(chip).join('');

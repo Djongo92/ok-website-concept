@@ -3,6 +3,7 @@
 const SR={
  "Mock-up. Every person, team, score, budget and course figure here is invented. Nothing you load is saved.": "Maketa. Svi ljudi, timovi, rezultati, budžet i podaci o kursevima su izmišljeni. Ništa što učitaš se ne čuva.",
  "Back to the website": "Nazad na sajt",
+ "Actions": "Radnje",
  "How it all works": "Kako sve radi",
  "Who’s logging in?": "Ko se prijavljuje?",
  "Pick the one that fits today. One account can hold several roles, and you can switch once you’re in.": "Izaberi šta ti danas odgovara. Jedan nalog može da ima više uloga i možeš da ih menjaš kada uđeš.",
