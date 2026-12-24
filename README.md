@@ -4,6 +4,10 @@ A redesign concept for [ok.org.rs](https://ok.org.rs/) with a members area behin
 
 ## See it
 
+**Live preview:** https://djongo92.github.io/ok-website-concept/
+
+Or open the files:
+
 - **Website:** `web/site.html`
 - **Members area:** `web/portal.html`
 - **Both, with a phone preview in the footer:** `web/index.html`
