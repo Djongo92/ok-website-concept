@@ -4,6 +4,7 @@ const SR={
  "Mock-up. Every person, team, score, budget and course figure here is invented. Nothing you load is saved.": "Maketa. Svi ljudi, timovi, rezultati, budžet i podaci o kursevima su izmišljeni. Ništa što učitaš se ne čuva.",
  "Back to the website": "Nazad na sajt",
  "Actions": "Radnje",
+ "Mock-up": "Maketa",
  "How it all works": "Kako sve radi",
  "Who’s logging in?": "Ko se prijavljuje?",
  "Pick the one that fits today. One account can hold several roles, and you can switch once you’re in.": "Izaberi šta ti danas odgovara. Jedan nalog može da ima više uloga i možeš da ih menjaš kada uđeš.",
@@ -599,9 +600,9 @@ const MISS=new Set();
 function tr(s){const t=s.trim();if(!t||!/\p{L}|\d/u.test(t))return s;let o=SR[t];if(o===undefined)if(o===undefined&&t.includes(' / '))o=t.split(' / ').map(x=>x==='motion'?'teza':tr(x)).join(' / ');if(o===undefined)for(const[re,f]of SR_RULES){if(!f)continue;const m=t.match(re);if(m){o=typeof f==='function'?f(...m.slice(1)):t.replace(re,f);break}}if(o===undefined){MISS.add(t);return s}return s.replace(t,()=>o)}
 function translate(root){document.documentElement.lang=LANG==='sr'?'sr-Latn':'en';document.title=LANG==='sr'?'Otvorena komunikacija: predlog članskog dela':'Otvorena komunikacija: members area concept';
  document.querySelectorAll('[data-lang],#lang').forEach(b=>{b.textContent=LANG==='sr'?'English':'Srpski';b.lang=LANG==='sr'?'en':'sr'});if(LANG!=='sr')return;
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,[data-raw],.msg,[data-lang],#lang')||n.sr?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,textarea,[data-raw],.msg,.tg,[data-lang],#lang')||n.sr?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const l=[];while(w.nextNode())l.push(w.currentNode);document.querySelectorAll('option:not([value])').forEach(o=>o.setAttribute('value',o.textContent));l.forEach(n=>{const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;n.sr=1});
- root.querySelectorAll('[aria-label]').forEach(e=>{if(!e.sr){e.setAttribute('aria-label',tr(e.getAttribute('aria-label')));e.sr=1}})}
+ root.querySelectorAll('[aria-label]').forEach(e=>{if(!e.sr&&!e.closest('.tg')){e.setAttribute('aria-label',tr(e.getAttribute('aria-label')));e.sr=1}})}
 const FIXED=['footer a','aside .who label','#logout','#note'];
 function setLang(l){LANG=l;try{localStorage.setItem('ok-lang',l)}catch(e){}
  // Text outside the redrawn area: put the original back first.

@@ -10,7 +10,8 @@ create table auth.users(id uuid primary key default gen_random_uuid(), email tex
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true),'')::uuid $$;
 grant execute on function auth.uid() to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;`);
-await db.exec(fs.readFileSync(new URL('../supabase/migrations/20261224000000_init.sql', import.meta.url), 'utf8'));
+const migrations = new URL('../supabase/migrations/', import.meta.url);
+for (const f of fs.readdirSync(migrations).sort()) await db.exec(fs.readFileSync(new URL(f, migrations), 'utf8'));
 
 const U = {};
 for (const n of ['core','core2','tab','trainer','debater','member','alum','new']) U[n] = (await db.query('insert into auth.users(email) values ($1) returning id', [n + '@example.org'])).rows[0].id;
@@ -142,6 +143,31 @@ test('consent history, own data, and removal', async () => {
   assert.equal((await as('tab', `select * from tab_rows where speaker2='Bo B'`)).length, 0);
   assert.equal((await as('tab', `select * from tab_rows where speaker2 like 'Former member%'`)).length, 2);
   assert.equal((await db.query(`select * from auth.users where email='alum@example.org'`)).rows.length, 0);
+});
+test('articles: core writes, visitors see only published ones from their day on', async () => {
+  const add = (t, pub, day, extra = '') => as('core', `insert into news(title_en,title_sr,published,published_on${extra && ',image,image_alt_en,image_alt_sr'}) values ('${t}','${t}',${pub},current_date+${day}${extra})`);
+  await add('Out', true, -1); await add('Draft', false, -1); await add('Later', true, 5);
+  assert.deepEqual((await as(null, 'select title_en from news')).map(x => x.title_en), ['Out']);
+  assert.deepEqual((await as('member', 'select title_en from news')).map(x => x.title_en), ['Out']);
+  assert.equal((await as('core', 'select * from news')).length, 3);
+  for (const w of ['member', 'tab', null]) await denied(w, `insert into news(title_en,title_sr) values ('x','x')`);
+  await denied('core', `insert into news(title_en,title_sr,image) values ('x','x','data:image/jpeg;base64,AA')`, [], /check/);
+  await denied('core', `insert into news(title_en,title_sr,image,image_alt_en,image_alt_sr) values ('x','x','https://x.y/a.jpg','a','a')`, [], /check/);
+  await add('Photo', true, 0, `,'data:image/jpeg;base64,AA','a','a'`);
+});
+test('repeating dates: sign-up stays open until the last time', async () => {
+  const add = async (rep, until) => (await as('core', `insert into events(title_en,title_sr,starts_on,repeat,repeat_until,signup_open,published) values ('W','W',current_date-30,$1,${until},true,true) returning id`, [rep]))[0].id;
+  const up = id => as(null, `select sign_up($1,'New Person','np@example.org',false,'','',true) s`, [id]);
+  assert.equal((await up(await add('weekly', 'null')))[0].s, 'new'); assert.equal((await up(await add('weekly', 'current_date+7')))[0].s, 'new');
+  await assert.rejects(up(await add('weekly', 'current_date-1')), /closed/); await assert.rejects(up(await add('', 'null')), /closed/);
+  await denied('core', `insert into events(title_en,title_sr,starts_on,repeat) values ('x','x',current_date,'daily')`, [], /check/);
+});
+test('page texts: everyone reads them, only core changes them', async () => {
+  await as('core', `insert into page_texts(key,en,sr) values ('home:abc1','Hi','Zdravo')`);
+  assert.equal((await as(null, 'select * from page_texts')).length, 1);
+  for (const w of ['member', 'trainer', 'tab', null]) { await denied(w, `insert into page_texts(key,en) values ('home:x','x')`); assert.equal((await as(w || 'member', `select en from page_texts`))[0].en, 'Hi') }
+  await as('member', `update page_texts set en='Hacked'`).catch(() => {}); assert.equal((await as(null, 'select en from page_texts'))[0].en, 'Hi');
+  await as('core', `delete from page_texts`); assert.equal((await as(null, 'select * from page_texts')).length, 0);
 });
 test('the last core login cannot be switched off', async () => {
   const c = await as('core', `select id from user_roles where role='core' and status='approved'`);

@@ -64,6 +64,10 @@ footer{padding:20px;text-align:center;font-size:14px;color:var(--muted)}
 /* Phone header: logo, language and log out on one line, then the sections, then the role. */
 aside{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.who{display:contents}aside nav{grid-column:1/-1;grid-row:2}.who .langb{margin:0;grid-area:1/2;min-height:44px}.logout{grid-area:1/3}.who label{grid-area:3/1;padding-left:4px;font-size:14px}.who select{grid-area:3/2/4/4}}
 @media (max-width:600px){td:first-child{min-width:0}th,td{padding:10px 6px}thead th{white-space:normal}.cards thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}.cards,.cards tbody{display:block}.cards tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}.cards td,.cards td.n{display:block;border:0;padding:0;min-width:0!important;text-align:left;overflow-wrap:anywhere}.cards td:first-child,.cards td:has(.btn),.cards td:has(input){grid-column:1/-1}.cards td:first-child:not(.n){font-weight:700}.cards .lb{display:block;font-size:13px;color:var(--muted);font-weight:400}.cards td:first-child:not(.n)>.lb{display:none}.cards td:first-child.n>.lb{display:inline;margin-right:6px}.cards td .btn{white-space:normal}}
+fieldset{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:12px;min-width:0;align-content:start}legend{font-weight:700;padding:0 6px}fieldset label{display:grid;gap:4px;font-size:14px;font-weight:600}fieldset label.check{display:flex;gap:10px;font-size:15px;align-items:flex-start}fieldset label.btn{display:inline-flex;font-size:16px;font-weight:700}#f-photo:focus-visible~*,.row:has(#f-photo:focus-visible) label{outline:3px solid var(--teal);outline-offset:2px}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.long{min-height:240px}.tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.tools .btn{min-height:44px;padding:0 14px;font-size:14px;border-width:1.5px}.photo{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.photo img{width:200px;max-width:100%;border-radius:14px;display:block}.save .main{order:-1}
+.prose{display:grid;gap:14px;max-width:680px;overflow-wrap:anywhere}.prose img{width:100%;border-radius:18px;display:block}.prose ul{padding-left:1.3em;display:grid;gap:4px}.times{display:grid;gap:8px;margin-top:10px}.times .row{justify-content:space-between;max-width:460px}.off{text-decoration:line-through;color:var(--muted)}
+.textrow{display:flex;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}.textrow>div{display:grid;gap:4px;justify-items:start;min-width:0;overflow-wrap:anywhere}.textrow .btn{flex:none}.textrow.open{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch}@media (min-width:1100px){td .row{flex-wrap:nowrap}}.textrow label{display:grid;gap:4px;font-size:14px;font-weight:600}.textrow.open .row{display:flex}
 </style>
 </head>
 <body>
@@ -76,10 +80,12 @@ aside{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:cen
 </div>
 <footer><a href="site.html">Back to the website</a> · <a href="how.html">How it all works</a> <button class="mode" id="mode" hidden></button></footer>
 <script src="js/config.js"></script>
+<script src="js/content-rules.js"></script>
 <script src="js/content.js"></script>
 <script src="js/sr.js"></script>
 <script src="js/portal.js"></script>
 <script src="js/portal-forms.js"></script>
+<script src="js/portal-editor.js"></script>
 <script src="js/store.js"></script>
 <script src="js/tour.js"></script>
 </body></html>

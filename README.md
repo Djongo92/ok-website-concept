@@ -37,6 +37,10 @@ The same code runs in two ways, depending on `web/js/config.js`.
 - Direct import from Tabbycat. Results come in as a CSV file.
 - Automatic deletion of old sign-ups.
 
+## The editor
+
+The core team edits the website from the members area. **News and dates** has articles (formatting, a photo, drafts, a day to appear) and dates that can repeat. **Page texts** reads the website and lets them reword any line, with a way back to the original. The rules are in `js/content-rules.js`, the screens in `js/portal-editor.js`. In the trial everything stays in the browser.
+
 ## The guide
 
 A journey in five short chapters that points at things on the real page. It starts by itself on a first visit to the website, and the yellow button on every page brings it back. Add `?tour` to the address to start it again for someone who has been there before. The text is in `js/tour.js`. It switches itself off once a database is connected, because it describes the trial.

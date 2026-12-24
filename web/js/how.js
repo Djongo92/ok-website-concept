@@ -22,8 +22,10 @@
       ['demo', ['Debaters', 'Debateri'], ['See their own speeches, scores and rooms.', 'Vide svoje govore, poene i sale.']],
       ['later', ['Tabbycat', 'Tabbycat'], ['Sends the results over directly, without a file.', 'Šalje rezultate direktno, bez fajla.']]] },
     { t: ['OK has news or a new date', 'OK ima vest ili novi termin'], s: [
-      ['demo', ['Core team', 'Uži tim'], ['Writes it once in English and once in Serbian under “News and dates”.', 'Piše na srpskom i engleskom u delu „Vesti i termini“.']],
-      ['demo', ['Ready to show?', 'Spremno za objavu?'], ['It’s on the website right away. In the trial, only in your browser.', 'Odmah je na sajtu. U probi samo u tvom pregledaču.'], ['It stays hidden until you tick “Show on the website”.', 'Ostaje skriveno dok ne označiš „Prikaži na sajtu“.']]] },
+      ['demo', ['Core team', 'Uži tim'], ['Writes an article or adds a date under “News and dates”, in both languages, with a preview.', 'Piše članak ili dodaje termin u delu „Vesti i termini“, na oba jezika, uz prikaz kako će izgledati.']],
+      ['demo', ['Is there a photo?', 'Ima li fotografije?'], ['They describe it and confirm that everyone in it agreed.', 'Opisuje je i potvrđuje da su se svi na njoj saglasili.'], ['Straight on.', 'Ide dalje.']],
+      ['demo', ['Ready to show?', 'Spremno za objavu?'], ['It’s on the website from the chosen day. In the trial, only in your browser.', 'Na sajtu je od izabranog dana. U probi samo u tvom pregledaču.'], ['It’s saved as a draft that nobody else sees.', 'Čuva se kao nacrt koji niko drugi ne vidi.']],
+      ['db', ['Visitors', 'Posetioci'], ['Everyone sees it, on every phone and computer.', 'Svi je vide, na svakom telefonu i računaru.']]] },
     { t: ['A round is played at a tournament', 'Igra se runda na turniru'], s: [
       ['demo', ['CA team', 'CA tim'], ['Checks that no judge has their own club, and approves the panels.', 'Proverava da nijedan sudija nema svoj klub i odobrava raspored.']],
       ['demo', ['Tab team', 'Tab tim'], ['Releases the draw. Everyone sees their room.', 'Objavljuje žreb. Svi vide svoju salu.']],

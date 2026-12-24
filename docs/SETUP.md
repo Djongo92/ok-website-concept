@@ -3,7 +3,7 @@
 Use an account that belongs to Otvorena komunikacija, not to a person or another company. It will hold members' personal data.
 
 1. **Create a Supabase project** in an EU region.
-2. **Create the tables:** paste `supabase/migrations/20261224000000_init.sql` into the SQL editor and run it once.
+2. **Create the tables:** paste each file in `supabase/migrations/` into the SQL editor, oldest first, and run it once.
 3. **Email:** set up your own SMTP sender under Authentication. The built-in one is meant for testing and only sends a few messages an hour.
 4. **Addresses:** under Authentication, URL Configuration, set the site address and add the full address of `portal.html` to the redirect list.
 5. **Connect the site:** put the project URL and the *publishable* (anon) key in `web/js/config.js`. That key is meant to be public. Never put the secret or service key there.

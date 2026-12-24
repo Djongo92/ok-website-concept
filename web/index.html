@@ -28,9 +28,9 @@ addEventListener('message',e=>{if(e.source!==f.contentWindow||!e.data)return;con
   if(d.ok==='ready'){tell();try{const sub=PAGES.includes(d.page);if(sub)history.replaceState(null,'','#'+d.page);else if(PAGES.includes(location.hash.slice(1)))history.replaceState(null,'','#home')}catch(x){}if(d.page==='portal')asker.then(s=>f.contentWindow.postMessage({ok:'ask-ready',can:!!s},'*'))}
   if(d.ok==='ask'&&typeof d.input==='string'&&d.input.length<30000)answer(d);
   if(d.ok==='toggle'){phone=!phone;fit();tell()}
-  if(d.ok==='hash'&&/^#[a-z]*$/.test(d.hash))try{history.replaceState(null,'',d.hash||'#home')}catch(x){}
+  if(d.ok==='hash'&&/^#[a-z0-9-]*$/.test(d.hash))try{history.replaceState(null,'',d.hash||'#home')}catch(x){}
   if(d.ok==='link'&&/^(https?:|mailto:)/.test(d.href)){const a=document.createElement('a');a.href=d.href;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
 });
 addEventListener('resize',fit);fit();
-f.src=PAGES.includes(location.hash.slice(1))?location.hash.slice(1)+'.html':'site.html'+(new URLSearchParams(location.search).has('tour')?'?tour':'')+(/^#[a-z]+$/.test(location.hash)?location.hash:'');
+f.src=PAGES.includes(location.hash.slice(1))?location.hash.slice(1)+'.html':'site.html'+(new URLSearchParams(location.search).has('tour')?'?tour':'')+(/^#[a-z0-9-]+$/.test(location.hash)?location.hash:'');
 </script></body></html>

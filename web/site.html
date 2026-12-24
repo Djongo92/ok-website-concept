@@ -266,7 +266,9 @@ h2.sub{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:56px 0 10px}
 </style>
 <div class="view" data-view="dates" hidden>
 <div class="page-head"><h1 data-sr="Termini i prijava">Dates and sign-up</h1></div>
-<div class="body"><div id="dates" aria-live="polite"></div><h2 class="sub" data-sr="Vesti">News</h2><div id="newslist" class="rows"></div></div></div>
+<div class="body"><div id="dates" aria-live="polite"></div><h2 class="sub" data-sr="Vesti">News</h2><div id="newslist" class="stories"></div></div></div>
+<div class="view" data-view="article" hidden>
+<div class="article" id="article"></div></div>
 
 <div class="view" data-view="tournaments" hidden>
 <div class="page-head"><h1 data-sr="Turniri i rezultati">Tournaments and results</h1></div>
@@ -344,6 +346,10 @@ footer h2{max-width:16ch!important}footer .lead{margin-top:16px;color:#d3e9f0}
 .foot{margin-top:clamp(40px,6vw,64px);border-top:1px solid #2c5363;padding-top:26px}.foot h3{font-size:1.2rem}.foot .links{margin:10px 0 18px!important}
 @media (max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}.say{width:100%;justify-content:center}.tourb{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.door:hover{transform:none}}
+.sform [hidden]{display:none}.newscard .tag,.article .tag{display:inline-block;background:var(--sun);color:var(--ink);border-radius:99px;padding:2px 11px;font-size:13px;font-weight:700}.stories{display:grid;gap:16px;margin-top:24px}.newscard{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--white);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1)}.newscard:hover{transform:translateY(-4px)}.newscard:hover h3{text-decoration:underline}.newscard.plain{grid-template-columns:minmax(0,1fr)}.newscard img{width:100%;height:100%;min-height:190px;object-fit:cover;display:block}.newscard>div{padding:26px 30px;display:grid;gap:10px;align-content:center;overflow-wrap:anywhere}.newscard span{color:var(--muted);font-size:15px}.newscard .tag{color:var(--ink)}
+.article{max-width:860px;margin:0 auto;padding:clamp(130px,16vw,190px) var(--pad) 0;display:grid;gap:34px;justify-items:start}.article article{display:grid;gap:22px;width:100%;overflow-wrap:anywhere}.article h1{font-size:clamp(2.3rem,6vw,4rem)}.article img{width:100%;border-radius:var(--r);display:block}.article .text{display:grid;gap:18px;font-size:1.12rem}.article .text h2{font-size:1.7rem;margin-top:12px}.article .text ul{padding-left:1.3em;display:grid;gap:6px}
+@media (max-width:640px){.newscard{grid-template-columns:minmax(0,1fr)}.newscard img{height:200px}.newscard>div{padding:20px 22px}}
+@media (prefers-reduced-motion:reduce){.newscard:hover{transform:none}}
 </style>
 <footer>
 <h2 data-sr="Isprobaj, pa nam reci šta da menjamo">Try it, then tell us what to change</h2>
@@ -387,7 +393,7 @@ function setLang(v){
 function closeMenu(){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 function route(){
   const h=location.hash.slice(1);if(h==='main')return;
-  const v=$(`[data-view="${/^[a-z]+$/.test(h)?h:'home'}"]`)?(h||'home'):'home';
+  const v=/^article-[\w-]+$/.test(h)?'article':$(`[data-view="${/^[a-z]+$/.test(h)?h:'home'}"]`)?(h||'home'):'home';
   $$('.view').forEach(e=>e.hidden=e.dataset.view!==v);
   $$('#nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   closeMenu();scrollTo({top:0,behavior:'instant'});
@@ -427,6 +433,7 @@ addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});addEven
 addEventListener('load',()=>{const w=$('.wall');const t=()=>{if(w&&!w.querySelector('figure'))w.remove()};$$('.wall img').forEach(i=>{i.loading='eager';i.addEventListener('error',()=>setTimeout(t))});setTimeout(t,50)});
 </script>
 <script src="js/config.js"></script>
+<script src="js/content-rules.js"></script>
 <script src="js/content.js"></script>
 <script src="js/site-dates.js"></script>
 <script src="js/tour.js"></script>
