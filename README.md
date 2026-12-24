@@ -27,7 +27,7 @@ The same code runs in two ways, depending on `web/js/config.js`.
 ## Not built yet
 
 - Emails to people who sign up (confirmations, reminders, asking a parent or guardian). The core team has to write to them.
-- Written answers in "Ask the archive" outside Claude. Elsewhere it only finds matching records.
+- Written answers to any question in "Ask the archive". The suggested questions have ready answers; anything else finds matching records. Inside Claude, Claude writes the answers.
 - Direct import from Tabbycat. Results come in as a CSV file.
 - Automatic deletion of old sign-ups.
 

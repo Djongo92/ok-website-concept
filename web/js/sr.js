@@ -149,8 +149,8 @@ const SR={
  "Asked (demo only)": "Poslato (samo proba)",
  "Ask in English or Serbian. Answers draw on Open Communication’s public pages and on the sample data your role is allowed to see.": "Pitaj na srpskom ili engleskom. Odgovori se oslanjaju na javne strane Otvorene komunikacije i na probne podatke koje tvoja uloga sme da vidi.",
  "Which tournament should I start with?": "Od kog turnira da počnem?",
- "Kako prelazim sa početnog na srednji kurs?": "Kako prelazim sa početnog na srednji kurs?",
- "Koji projekti su sada aktivni?": "Koji projekti su sada aktivni?",
+ "How do I move on to the intermediate course?": "Kako prelazim na srednji kurs?",
+ "Which projects are running now?": "Koji projekti su sada aktivni?",
  "What is my speaker average?": "Koliki mi je prosek govornika?",
  "Which motions looked unbalanced?": "Koje teze su delovale neizbalansirano?",
  "What has the organisation done since 2021?": "Šta je organizacija radila od 2021?",
@@ -160,7 +160,9 @@ const SR={
  "How far apart are the judges?": "Koliko se sudije razlikuju?",
  "Your question": "Tvoje pitanje",
  "Ask": "Pitaj",
- "Claude isn’t available in this view, so you get matching records instead of a written answer.": "Claude ovde nije dostupan, pa umesto odgovora dobijaš zapise koji se poklapaju, na engleskom.",
+ "Your own questions bring up matching records. Written answers to any question could be added later.": "Na tvoja pitanja izlaze zapisi koji se poklapaju. Pisani odgovori na svako pitanje mogli bi da se dodaju kasnije.",
+ "One line per team per round. The file is read in your browser and is gone when you close the page.": "Jedan red po timu po rundi. Fajl se čita u tvom pregledaču i nestaje kada zatvoriš stranu.",
+ "One line per team per round. Nothing is saved until you add it to the archive.": "Jedan red po timu po rundi. Ništa se ne čuva dok ne dodaš u arhivu.",
  "Claude writes the answers from the records above and uses your Claude allowance. Check anything important at the source.": "Claude piše odgovore na osnovu ovih zapisa i troši tvoj Claude limit. Važne stvari proveri na izvoru.",
  "What is kept about you, and what you’ve agreed to.": "Šta se o tebi čuva i na šta si pristao/la.",
  "What you’ve agreed to": "Na šta si pristao/la",
@@ -176,7 +178,7 @@ const SR={
  "Copied": "Kopirano",
  "Copying is blocked here.": "Kopiranje je ovde blokirano.",
  "Leave and be removed": "Odlazak i brisanje",
- "Your login, course records, sign-ups and alumni profile are deleted. Old results stay with “Former member” in place of your name.": "Brišu se tvoj nalog, podaci sa kurseva, prijave i alumni profil. Stari rezultati ostaju, sa „Former member“ umesto tvog imena.",
+ "Your login, course records, sign-ups and alumni profile are deleted. Old results stay with “Former member” in place of your name.": "Brišu se tvoj nalog, podaci sa kurseva, prijave i alumni profil. Stari rezultati ostaju, sa „Bivši član“ umesto tvog imena.",
  "Ask to be removed": "Zatraži brisanje",
  "Your request has been sent. The core team will handle it.": "Zahtev je poslat. Uži tim će ga rešiti.",
  "Ask for another role": "Zatraži drugu ulogu",
@@ -449,7 +451,8 @@ const SR={
  "Title": "Naslov",
  "Sign-up": "Prijava",
  "On the website": "Na sajtu",
- "Closed": "Zatvorena",
+ "Sign-up open": "Otvorene",
+ "Sign-up closed": "Zatvorene",
  "Yes": "Da",
  "No": "Ne",
  "Edit": "Izmeni",
@@ -497,7 +500,7 @@ const SR={
  "Requests to be removed": "Zahtevi za brisanje",
  "Asked on": "Zatraženo",
  "Remove their data": "Obriši podatke",
- "This deletes the login, course records, sign-ups and alumni profile. Tournament results stay, with “Former member” in place of the name. It can’t be undone.": "Brišu se nalog, podaci sa kurseva, prijave i alumni profil. Rezultati turnira ostaju, sa „Former member“ umesto imena. Ovo se ne može poništiti.",
+ "This deletes the login, course records, sign-ups and alumni profile. Tournament results stay, with “Former member” in place of the name. It can’t be undone.": "Brišu se nalog, podaci sa kurseva, prijave i alumni profil. Rezultati turnira ostaju, sa „Bivši član“ umesto imena. Ovo se ne može poništiti.",
  "Who has a login": "Ko ima nalog",
  "Take away": "Oduzmi",
  "Select again to confirm": "Izaberi ponovo za potvrdu",
@@ -538,7 +541,7 @@ const SR={
  "The core team approves trainer, tab team and core logins. Picking a role on the login page only asks for it.": "Uži tim odobrava svaku ulogu. Izbor uloge pri prijavi je samo zahtev.",
  "Nobody is graded. Trainers see who has been coming, and give feedback in person.": "Niko se ne ocenjuje. Treneri vide ko dolazi, a utiske daju uživo.",
  "High school students’ records stay with their trainer and the core team, and never appear in the directory.": "Podatke srednjoškolaca vide samo njihov trener i uži tim. Nikada nisu u imeniku.",
- "Anyone can ask for their record or have it removed. Old results then show “former member” in place of the name.": "Svako može da zatraži svoje podatke ili njihovo brisanje. Stari rezultati tada prikazuju „former member“ umesto imena.",
+ "Anyone can ask for their record or have it removed. Old results then show “former member” in place of the name.": "Svako može da zatraži svoje podatke ili njihovo brisanje. Stari rezultati tada prikazuju „Bivši član“ umesto imena.",
  "Tab team access ends a set time after each tournament.": "Pristup tab tima prestaje određeno vreme posle svakog turnira.",
  "View the mobile version": "Prikaži mobilnu verziju",
  "Back to the desktop version": "Prikaži desktop verziju",
@@ -586,13 +589,13 @@ const SR_RULES=[
  [/^Members would see: (.+)\.$/,a=>'Članovi bi videli: '+a.replace('name','ime').replace('city','grad').replace('field of work','oblast rada').replace(/\bemail\b/,'imejl').replace('offers','ponudu').replace('judging','suđenje').replace('mentoring','mentorstvo').replace('career talks','razgovori o karijeri')+'.'],
  [/^(\d+) accepted, (\d+) new(?:, (\d+) places)?$/,(a,b,c)=>`Prihvaćeno: ${a}, novih: ${b}${c?', mesta: '+c:''}`],[/^Move (.+)$/,a=>'Premesti: '+T(a)],
  [/^Ask why people stop before: (.+) \((.+)\)$/,(a,b)=>`Pitati zašto ljudi staju pre koraka: ${T(a[0].toUpperCase()+a.slice(1)).toLowerCase()} (${T(b)})`],[/^Talk scoring through with Judge (.+)$/,'Razgovarati o poenima sa sudijom $1'],[/^Look into drop-out in the (.+) group$/,'Proveriti zašto ljudi odustaju u grupi $1'],[/^Review spending: (.+)$/,a=>'Pregledati troškove: '+T(a)],[/^Check in with (.+)$/,'Javiti se: $1'],
- [/^(.+): Trainer Sofija$/,'$1: Trenerka Sofija']];
+ [/^Former member (.+)$/,'Bivši član $1'],[/^(.+): Trainer Sofija$/,'$1: Trenerka Sofija']];
 SR_RULES[3][1]=null;
 const T=s=>tr(s);
 let LANG='en';try{if(localStorage.getItem('ok-lang')==='sr')LANG='sr'}catch(e){}
 const MISS=new Set();
 function tr(s){const t=s.trim();if(!t||!/\p{L}|\d/u.test(t))return s;let o=SR[t];if(o===undefined)if(o===undefined&&t.includes(' / '))o=t.split(' / ').map(x=>x==='motion'?'teza':tr(x)).join(' / ');if(o===undefined)for(const[re,f]of SR_RULES){if(!f)continue;const m=t.match(re);if(m){o=typeof f==='function'?f(...m.slice(1)):t.replace(re,f);break}}if(o===undefined){MISS.add(t);return s}return s.replace(t,()=>o)}
-function translate(root){document.documentElement.lang=LANG==='sr'?'sr-Latn':'en';
+function translate(root){document.documentElement.lang=LANG==='sr'?'sr-Latn':'en';document.title=LANG==='sr'?'Otvorena komunikacija: predlog članskog dela':'Otvorena komunikacija: members area concept';
  document.querySelectorAll('[data-lang],#lang').forEach(b=>{b.textContent=LANG==='sr'?'English':'Srpski';b.lang=LANG==='sr'?'en':'sr'});if(LANG!=='sr')return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,[data-raw],.msg,[data-lang],#lang')||n.sr?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const l=[];while(w.nextNode())l.push(w.currentNode);document.querySelectorAll('option:not([value])').forEach(o=>o.setAttribute('value',o.textContent));l.forEach(n=>{const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;n.sr=1});
