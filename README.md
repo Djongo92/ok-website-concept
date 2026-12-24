@@ -10,6 +10,8 @@ Or open the files:
 
 - **Website:** `web/site.html`
 - **Members area:** `web/portal.html`
+- **Tournament app (trial):** `web/app.html`, one invented tournament that every role shares
+- **How it all works:** `web/how.html`, a map of the whole site and the app
 - **Both, with a phone preview in the footer:** `web/index.html`
 
 Run `npm start` and open the address it prints. Opening the files directly mostly works too, but the language choice may not carry over between pages.
@@ -35,9 +37,13 @@ The same code runs in two ways, depending on `web/js/config.js`.
 - Direct import from Tabbycat. Results come in as a CSV file.
 - Automatic deletion of old sign-ups.
 
+## The tournament app
+
+It is a trial. Nothing is connected to Tabbycat, and the tournament lives in your browser. Open it in two windows of the same browser to be two people at once. The rules are in `js/app-demo.js`, the screens in `js/app.js`.
+
 ## Folders
 
 - `web/`: the pages. No build step. `js/portal.js` holds the sections, `js/portal-forms.js` the forms, `js/store.js` saving and loading, `js/sr.js` the Serbian text.
 - `supabase/migrations/`: the database and its access rules.
-- `tests/`: checks the access rules as each role. Run `npm install`, then `npm test`.
+- `tests/`: checks the access rules as each role, and the rules of the trial tournament. Run `npm install`, then `npm test`.
 - `docs/`: setup, data protection, questions for OK.

@@ -77,4 +77,4 @@ if(LIVE){
   answer(q,a){return run(()=>ok(sb.rpc('answer_request',{p_id:q.id,p_accept:a==='Accepted'})))},askAlum(p){return run(()=>ok(sb.rpc('ask_alum',{p_to:p.id,p_message:''})),'Asked')},
   async importTab(rs,map,names){return run(async()=>{for(const n of names){const part=rs.filter(r=>r.event===n),who={};speeches(part).forEach(x=>who[x.name]=map[x.name]);await ok(sb.rpc('import_tab',{p:{event:n,rows:part,people:who}}));Object.keys(who).forEach(k=>{if(!map[k])map[k]=k.trim()})}})}});
  Store.start().catch(()=>box('<h1>Something went wrong</h1><p>Reload the page and try again.</p>'));
-}else gate();
+}else {const r=new URLSearchParams(location.search).get('role');gate(ROLES[r]?r:undefined)}
