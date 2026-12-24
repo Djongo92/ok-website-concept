@@ -39,7 +39,7 @@ The same code runs in two ways, depending on `web/js/config.js`.
 
 ## The guide
 
-The "Guide" button on every page opens five short chapters that point at things on the real page. Add `?tour` to the address to open it straight away. The text is in `js/tour.js`. It switches itself off once a database is connected, because it describes the trial.
+A journey in five short chapters that points at things on the real page. It starts by itself on a first visit to the website, and the yellow button on every page brings it back. Add `?tour` to the address to start it again for someone who has been there before. The text is in `js/tour.js`. It switches itself off once a database is connected, because it describes the trial.
 
 ## The tournament app
 
