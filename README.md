@@ -1,1 +1,39 @@
-# ok-website-concept
+# Otvorena komunikacija: website and members area (concept)
+
+A redesign concept for [ok.org.rs](https://ok.org.rs/) with a members area behind a login. English and Serbian. This is a proposal, not the official website.
+
+## See it
+
+- **Website:** `web/site.html`
+- **Members area:** `web/portal.html`
+- **Both, with a phone preview in the footer:** `web/index.html`
+
+Run `npm start` and open the address it prints. Opening the files directly mostly works too, but the language choice may not carry over between pages.
+
+## What is real and what isn't
+
+The same code runs in two ways, depending on `web/js/config.js`.
+
+| | Demo (as delivered) | Connected to a database |
+|---|---|---|
+| Login | Pick a role, no account | Link sent by email, core team approves each role |
+| People, scores, courses, budget | Invented | Yours |
+| Changes | Gone on reload (dates and news stay in that browser) | Saved |
+| Who sees what | For show only | Enforced by the database |
+| Sign-up form | Sends nothing | Saves the sign-up for the core team |
+
+**No database is connected yet.** `docs/SETUP.md` explains how. Until then, don't put real names in.
+
+## Not built yet
+
+- Emails to people who sign up (confirmations, reminders, asking a parent or guardian). The core team has to write to them.
+- Written answers in "Ask the archive" outside Claude. Elsewhere it only finds matching records.
+- Direct import from Tabbycat. Results come in as a CSV file.
+- Automatic deletion of old sign-ups.
+
+## Folders
+
+- `web/`: the pages. No build step. `js/portal.js` holds the sections, `js/portal-forms.js` the forms, `js/store.js` saving and loading, `js/sr.js` the Serbian text.
+- `supabase/migrations/`: the database and its access rules.
+- `tests/`: checks the access rules as each role. Run `npm install`, then `npm test`.
+- `docs/`: setup, data protection, questions for OK.

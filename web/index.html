@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Communication redesign concept</title>
+<meta name="claude:search" content="An unofficial website redesign concept for Otvorena komunikacija (Open Communication), a debate network in Belgrade. It opens in a desktop layout with a mobile preview reached from the footer. Parallax layers, an illustrated debate hall, tournament posters, English and Serbian. Includes a mock members area with invented data: tournament results upload, statistics, course progress, project board, alumni directory and a question box.">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0c2b38}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#f3f7f8}
+.phone iframe{box-sizing:border-box;border:10px solid #000;border-radius:44px;transform-origin:50% 50%}</style></head><body>
+<iframe id="f" title="Redesign concept"></iframe>
+<script>
+const f=document.getElementById('f'),DESK=1200,handset=Math.min(screen.width,screen.height)<600;let phone=false;
+function fit(){
+  const w=innerWidth,h=innerHeight,c=document.body.classList;c.toggle('phone',phone);
+  if(phone){const k=Math.min(1,(h-24)/864,(w-24)/410);Object.assign(f.style,{width:'410px',height:'864px',left:(w-410)/2+'px',top:(h-864)/2+'px',transform:`scale(${k})`})}
+  else{const k=handset?1:Math.min(1,w/DESK);Object.assign(f.style,{width:w/k+'px',height:h/k+'px',left:'0px',top:'0px',transform:`scale(${k})`})}
+}
+const asker=(async()=>{try{return await window.claude?.use?.('sample')||null}catch(x){return null}})();
+async function answer(d){const post=o=>f.contentWindow.postMessage({ok:'answer',id:d.id,...o},'*');const s=await asker;if(!s)return post({err:'none'});try{const a=await s(d.input,{cache:false,onText:t=>post({text:t.text})});post({text:a.text,done:true})}catch(x){post({err:String(x&&x.code||'failed')})}}
+const tell=()=>f.contentWindow.postMessage({ok:'mode',phone,can:!handset},'*');
+addEventListener('message',e=>{if(e.source!==f.contentWindow||!e.data)return;const d=e.data;
+  if(d.ok==='ready'){tell();try{if(d.page==='portal')history.replaceState(null,'','#portal');else if(location.hash==='#portal')history.replaceState(null,'','#home')}catch(x){}if(d.page==='portal')asker.then(s=>f.contentWindow.postMessage({ok:'ask-ready',can:!!s},'*'))}
+  if(d.ok==='ask'&&typeof d.input==='string'&&d.input.length<30000)answer(d);
+  if(d.ok==='toggle'){phone=!phone;fit();tell()}
+  if(d.ok==='hash'&&/^#[a-z]*$/.test(d.hash))try{history.replaceState(null,'',d.hash||'#home')}catch(x){}
+  if(d.ok==='link'&&/^(https?:|mailto:)/.test(d.href)){const a=document.createElement('a');a.href=d.href;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+});
+addEventListener('resize',fit);fit();
+f.src=location.hash==='#portal'?'portal.html':'site.html'+(/^#[a-z]+$/.test(location.hash)?location.hash:'');
+</script></body></html>

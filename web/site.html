@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Communication redesign concept</title>
+<meta name="claude:search" content="An unofficial website redesign concept for Otvorena komunikacija (Open Communication), a debate network in Belgrade. Visitors switch between English and Serbian, try practice motions and step through a British Parliamentary debate. Teal and yellow, large type, rounded shapes and layered waves.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Single committed theme. Layout: oversized left-aligned type, rounded full-bleed bands, one debate-chamber motif. */
+:root{--ink:#0c2b38;--teal:#17647f;--sun:#f5c116;--paper:#f3f7f8;--sky:#d3e9f0;--white:#fff;--muted:#45606b;--r:28px;--r2:18px;--pad:clamp(20px,5vw,64px);--d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Instrument Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--b);overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.5vw,4.2rem)}h3{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.12}
+p{max-width:62ch;text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E")}
+[data-par]{will-change:transform}
+.ghost{position:absolute;pointer-events:none;user-select:none;white-space:nowrap;font:800 clamp(9rem,26vw,24rem)/1 var(--d);letter-spacing:-.05em;opacity:.07}
+.bubble{position:absolute;z-index:3;padding:12px 22px;border-radius:30px 30px 30px 6px;font:800 clamp(.95rem,1.4vw,1.25rem)/1 var(--d);box-shadow:0 18px 34px -16px rgba(0,0,0,.5);pointer-events:none}
+.btn.go{gap:14px;padding-right:6px}.btn.go::after{content:"↗";display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--sun);transition:transform .5s cubic-bezier(.22,1,.36,1)}.btn.go:hover::after{transform:rotate(45deg)}
+.hall{position:relative;height:clamp(440px,62vw,760px);margin:clamp(70px,10vw,130px) clamp(10px,2vw,24px) 0;border-radius:var(--r);overflow:hidden;background:radial-gradient(60% 75% at 50% 30%,#1f7b98,#0c2b38 72%);color:#fff}
+.hall svg{position:absolute;left:-4%;width:108%;height:130%;top:-15%}
+.hall h2{position:absolute;left:var(--pad);top:clamp(28px,5vw,70px);max-width:11ch;z-index:2;font-size:clamp(2.6rem,7vw,6rem)}
+.hall p{position:absolute;right:var(--pad);bottom:26px;z-index:2;max-width:30ch;background:var(--white);color:var(--ink);border-radius:var(--r2);padding:18px 22px}
+.season{padding-top:clamp(70px,10vw,130px);position:relative;overflow:hidden}.season h2,.season>p{padding-inline:var(--pad);max-width:1448px;margin-inline:auto}
+.film{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(74vw,340px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px var(--pad) 30px;scroll-padding-inline:var(--pad)}
+.poster{scroll-snap-align:start;aspect-ratio:3/4;border-radius:var(--r);position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.poster:hover{transform:translateY(-10px) rotate(-1.5deg)}.poster svg{position:absolute;inset:0;width:100%;height:100%}.poster b,.poster span{position:relative;font-family:var(--d)}.poster b{font-size:2.3rem;line-height:1}.poster span{font:600 15px/1.4 var(--b);margin-top:8px}
+.filmnav{display:flex;gap:10px;justify-content:flex-end;padding:0 var(--pad)}.filmnav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:22px}
+.wave-line{display:block;width:100%;height:46px;margin-top:40px}.wave-line path{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:110 1490;animation:ripple 8s linear infinite}@keyframes ripple{to{stroke-dashoffset:-1600}}
+.champ{position:relative;overflow:clip}.champ .ghost{right:-2vw;top:40px;color:var(--teal);opacity:.09}
+.champ .duo{position:relative;align-items:start}.champ .duo>:nth-child(2){margin-top:90px}
+a.card{position:relative;isolation:isolate}a.card::before,a.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sky);z-index:-1;opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}a.card:hover::before{opacity:1;transform:rotate(-3deg)}a.card:hover::after{opacity:.6;transform:rotate(3deg)}
+.mode{background:none;border:0;color:inherit;text-decoration:underline;min-height:44px;font-weight:700}
+@media (max-width:860px){.champ .duo>:nth-child(2){margin-top:0}.bubble{display:none}.hall p{left:16px;right:16px;bottom:16px}}
+</style>
+<style>
+.ph{margin:0}.ph .crop{overflow:hidden;border-radius:var(--r);background:var(--sky)}.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}.ph:hover img{transform:scale(1.05)}.ph figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:8px 6px 0}
+.ph.sq .crop{aspect-ratio:1}.ph.wide .crop{aspect-ratio:3/2}
+.hall .ph{position:absolute;inset:-12% 0;z-index:1}.hall .ph .crop{height:100%;border-radius:0}.hall .ph figcaption{display:none}.hall .ph img{filter:brightness(1.35)}.heroph{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;opacity:.38;mix-blend-mode:luminosity}.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(23,100,127,.88),rgba(23,100,127,.25))}.hero .ghost,.hero .waves{z-index:2}.hall .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,40,.72),rgba(8,30,40,.05) 52%)}
+.wall{overflow:hidden;margin-top:clamp(70px,10vw,130px)}.wall h2,.wall>p{padding-inline:var(--pad);max-width:1448px;margin-inline:auto}
+.cols3{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:60px var(--pad) 90px;max-width:1448px;margin:auto}.cols3>div{display:grid;gap:18px;align-content:start}.cols3>div:nth-child(even){margin-top:70px}
+.arg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;margin-top:36px}.arg:not(:has(figure)){grid-template-columns:1fr}
+.parts{list-style:none;display:grid;gap:10px}.parts li{background:var(--white);border-radius:var(--r2);padding:20px 24px}.parts b{font:800 1.35rem/1.2 var(--d);color:var(--teal);display:block}.parts em{font-style:normal;display:block;margin-top:6px;padding-left:14px;border-left:4px solid var(--sun)}
+.tbl{overflow-x:auto;background:var(--white);border-radius:var(--r);margin-top:28px}.tbl table{border-collapse:collapse;width:100%;min-width:680px}.tbl th,.tbl td{text-align:left;padding:16px 22px;border-bottom:1px solid #dbe7eb;vertical-align:top}.tbl thead th{background:var(--ink);color:#fff}.tbl tr:last-child>*{border-bottom:0}
+.proj{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(28px,4vw,52px) 0;border-bottom:1px solid #c9dae0}.proj:not(:has(figure)){grid-template-columns:1fr}.proj:nth-child(even) .pics{order:2}.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics:not(:has(figure)){display:none}.pics>figure:first-child:nth-last-child(odd){grid-column:1/-1}.pics>figure:first-child:nth-last-child(odd) .crop{aspect-ratio:3/2}
+.proj h3{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:12px}.proj p{margin-bottom:12px}.meta{font-weight:700;color:var(--teal)}
+.bars{display:grid;gap:14px;margin:18px 0}.bars div{display:grid;grid-template-columns:4.2ch 1fr;gap:4px 14px;align-items:center}.bars b{font:800 1.4rem var(--d)}.bars i{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--v),var(--sky) var(--v))}.bars span{grid-column:2;font-size:15px}
+@media (max-width:860px){.cols3{grid-template-columns:1fr 1fr;gap:10px;padding-top:36px}.cols3>div{gap:10px}.cols3>div:nth-child(even){margin-top:36px}.arg,.proj{grid-template-columns:1fr}.proj:nth-child(even) .pics{order:0}}
+</style>
+</head>
+<body>
+<style>
+.note{background:var(--ink);color:var(--white);font-size:13px;text-align:center;padding:7px 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:var(--sun);padding:10px 16px;border-radius:99px}
+header{position:sticky;top:0;z-index:40;padding:10px clamp(10px,2vw,24px)}
+.bar{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-radius:99px;padding:8px 8px 8px 10px;box-shadow:0 8px 30px rgba(12,43,56,.1);max-width:1320px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px/1 var(--d);text-decoration:none}.brand img{width:44px;height:44px}
+nav{display:flex;gap:4px;margin-inline:auto}nav a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 10px;border-radius:99px;white-space:nowrap}nav a:hover{background:var(--sky)}nav a[aria-current]{background:var(--ink);color:var(--white)}
+.tools{display:flex;gap:8px;align-items:center}
+.lang,.menu{border:1.5px solid #c3d5dc;background:none;border-radius:99px;min-height:44px;padding:0 15px;font-weight:700;font-size:14px}
+.menu{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--sun);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.line{background:none;border-color:currentColor;color:inherit}.tools .btn{min-height:44px;padding:0 20px}
+@media (max-width:1140px){nav{display:none;position:absolute;left:10px;right:10px;top:74px;flex-direction:column;background:var(--ink);color:var(--white);padding:14px;border-radius:var(--r);max-height:calc(100dvh - 130px);overflow:auto}nav.open{display:flex}nav a{font:800 1.7rem/1.2 var(--d);padding:12px 16px}nav a:hover{background:var(--teal)}nav a[aria-current]{background:var(--sun);color:var(--ink)}.menu{display:block}.tools{margin-left:auto}}
+@media (max-width:560px){.tools .btn{display:none}.brand span{font-size:15px}}
+.login-btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);border-color:var(--ink);white-space:nowrap}
+@media (max-width:560px){.bar{gap:8px;padding:7px}.tools{gap:5px}.brand{gap:7px}.brand img{width:38px;height:38px}.brand span{font-size:12.5px}.lang,.menu{padding:0 10px;font-size:13px}}
+.m-only{display:none}@media (max-width:1140px){.m-only{display:block}}
+</style>
+<a class="skip" href="#main" id="skip" data-sr="Pređi na sadržaj">Skip to content</a>
+<div class="note" data-sr="Predlog dizajna, nije zvanični sajt. Zvanični sajt: &lt;a href='https://ok.org.rs/'&gt;ok.org.rs&lt;/a&gt;">Design concept, not the official website. The official site is <a href="https://ok.org.rs/">ok.org.rs</a></div>
+<header><div class="bar">
+<a class="brand" href="#home"><img src="images/logo.png" alt=""><span>otvorena<br>komunikacija</span></a>
+<nav id="nav" aria-label="Main">
+<a href="#start" data-sr="Počni">Start here</a><a href="#tournaments" data-sr="Turniri">Tournaments</a><a href="#schools" data-sr="Za škole">For schools</a><a href="#resources" data-sr="Resursi">Resources</a><a href="#projects" data-sr="Projekti">Projects</a><a href="#about" data-sr="O nama">About</a><a href="#support" data-sr="Podržite">Support us</a><a href="#dates" class="m-only" data-sr="Termini i prijava">Dates and sign-up</a>
+</nav>
+<div class="tools"><button class="lang" id="lang" aria-label="Prebaci na srpski">SR</button><a class="login-btn lang" href="portal.html" data-sr="Prijavi se">Log in</a><a class="btn" href="#dates" data-sr="Pridruži se">Join us</a><button class="menu" id="menu" aria-expanded="false" data-sr="Meni">Menu</button></div>
+</div></header>
+<main id="main">
+
+<div class="view" data-view="home">
+<style>
+.hero{margin-top:-84px;padding:132px var(--pad) 0;background:var(--teal);color:var(--white);position:relative;overflow:hidden;border-radius:0 0 var(--r) var(--r)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1320px;margin:auto;position:relative;z-index:2}
+.hero h1{font-size:clamp(3rem,6.6vw,6rem);line-height:.94;letter-spacing:-.035em}.hero h1 span{display:block}
+.hero p{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:26px 0 30px;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.motion{background:var(--white);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px rgba(12,43,56,.3);transform:rotate(1.5deg)}
+.motion small{font-weight:700;color:var(--teal);font-size:14px}.motion h3{margin:14px 0 22px;min-height:4.5em}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sides button{min-height:52px;border-radius:99px;border:2px solid var(--ink);background:none;font-weight:700}.sides button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.reply{min-height:4.8em;margin-top:14px;font-size:15px;color:var(--muted)}.next{background:none;border:0;font-weight:700;color:var(--teal);text-decoration:underline;min-height:44px}
+.waves{position:relative;height:clamp(90px,13vw,190px);margin:30px calc(var(--pad)*-1) 0}.waves svg{position:absolute;bottom:-2px;left:-5%;width:110%;height:100%;will-change:transform}
+@media (max-width:860px){.hgrid{grid-template-columns:1fr}.motion{transform:none}.cta .btn{width:100%}}
+</style>
+<section class="hero">
+<img class="heroph" data-par="0.25" src="images/p02.jpg" alt="" onerror="this.remove()">
+<div class="ghost" aria-hidden="true" data-par="0.35" style="left:-1vw;bottom:8%" data-sr="DEBATA">DEBATE</div>
+<div class="bubble hide-s" aria-hidden="true" data-par="-0.18" style="right:5%;top:112px;background:var(--sun);color:var(--ink)">Point of information!</div>
+<div class="bubble hide-s" aria-hidden="true" data-par="-0.3" style="right:24%;bottom:17%;background:var(--sky);color:var(--ink)" data-sr="Čujte, čujte!">Hear, hear!</div>
+<div class="hgrid">
+<div>
+<h1 data-sr="Govori tako da te sala sluša.">Say it so the room listens.</h1>
+<p data-sr="Otvorena komunikacija je debatna mreža osnovana na Univerzitetu u Beogradu 1997. Kroz njene kurseve prošlo je više od 1.500 polaznika.">Open Communication is a debate network founded at the University of Belgrade in 1997. More than 1,500 students have been through its courses.</p>
+<div class="cta"><a class="btn go" href="#start" data-sr="Pronađi svoj program">Find your programme</a><a class="btn line" href="#schools" data-sr="Dovedite debatu u školu">Bring debate to your school</a></div>
+</div>
+<div class="motion">
+<small id="count">Practice motion 1 of 4</small>
+<h3 id="motion" aria-live="polite">This House would ban social media for under-16s.</h3>
+<div class="sides"><button aria-pressed="false" data-side="for" data-sr="Za sam">I’m for</button><button aria-pressed="false" data-side="against" data-sr="Protiv sam">I’m against</button></div>
+<p class="reply" id="reply" role="status" data-sr="Izaberi stranu. U pravoj debati ti je dodeljuju.">Pick a side. In a real debate, it is picked for you.</p>
+<button class="next" id="next" data-sr="Druga teza">Try another motion</button>
+</div>
+</div>
+<div class="waves" aria-hidden="true">
+<svg data-speed="0.10" viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#f5c116" d="M0 90C240 20 420 160 720 100S1200 10 1440 80V190H0Z"/></svg>
+<svg data-speed="0.05" viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#d3e9f0" d="M0 130C300 60 480 180 800 125S1240 70 1440 125V190H0Z"/></svg>
+<svg data-speed="0" viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#f3f7f8" d="M0 165C260 120 520 200 830 160S1260 115 1440 160V190H0Z"/></svg>
+</div>
+</section>
+
+<style>
+.ticker{overflow:hidden;white-space:nowrap;background:var(--sun);border-radius:99px;margin:26px clamp(10px,2vw,24px) 0;padding:14px 0;font:800 clamp(1.1rem,2.4vw,1.7rem)/1 var(--d)}
+.ticker div{display:inline-block;animation:run 32s linear infinite}.ticker span{margin:0 26px}@keyframes run{to{transform:translateX(-50%)}}
+.ticker:hover div{animation-play-state:paused}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:64px var(--pad) 0;max-width:1448px;margin:auto}
+.proof div{background:var(--white);border-radius:var(--r2);padding:26px}.proof b{display:block;font:800 clamp(2.6rem,5.5vw,4.6rem)/1 var(--d);font-variant-numeric:tabular-nums;color:var(--teal)}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div{padding:20px}}
+</style>
+<div class="ticker" aria-hidden="true"><div><span>Sofia 2026: ESL champions</span><span>●</span><span>Sofia 2026: EFL champions</span><span>●</span><span>Vietnam 2024: two world titles</span><span>●</span><span>Sofia 2026: ESL champions</span><span>●</span><span>Sofia 2026: EFL champions</span><span>●</span><span>Vietnam 2024: two world titles</span><span>●</span></div></div>
+<section class="proof">
+<div><b data-n="1997">1997</b><span data-sr="godina osnivanja">the year we started</span></div>
+<div><b data-n="1500" data-s="+">1500+</b><span data-sr="polaznika naših programa">students trained</span></div>
+<div><b data-n="5">5</b><span data-sr="fakulteta sa debatnim klubovima">faculties with debate clubs</span></div>
+<div><b data-n="2">2</b><span data-sr="svetske titule u Sofiji 2026.">world titles in Sofia, 2026</span></div>
+</section>
+
+<svg class="wave-line" viewBox="0 0 1600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23Q100 0 200 23T400 23T600 23T800 23T1000 23T1200 23T1400 23T1600 23"/></svg>
+<style>
+.wrap{padding:clamp(70px,10vw,130px) var(--pad) 0;max-width:1448px;margin:auto}
+.paths{margin-top:36px;display:grid;gap:12px}
+.path{display:grid;grid-template-columns:1.1fr 1.3fr auto;gap:24px;align-items:center;text-decoration:none;padding:clamp(24px,3.5vw,44px);border-radius:var(--r);background:var(--white);transition:background .25s,color .25s}
+.path h3{font-size:clamp(1.7rem,3.6vw,3rem)}.path i{font-style:normal;width:56px;height:56px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:24px;transition:transform .25s}
+.path:hover{background:var(--ink);color:var(--white)}.path:hover i{transform:rotate(45deg)}
+@media (max-width:760px){.path{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="wrap">
+<h2 data-sr="Odakle da počneš">Where to start</h2>
+<div class="paths">
+<a class="path" href="#start"><h3 data-sr="Studenti i mladi">Students and young people</h3><p data-sr="Početni kursevi se drže na pet fakulteta, a predznanje nije potrebno.">Beginner courses run at five faculties, and you can join without any experience.</p><i aria-hidden="true">↗</i></a>
+<a class="path" href="#schools"><h3 data-sr="Nastavnici i škole">Teachers and schools</h3><p data-sr="Seminar o debati u nastavi i pomoć oko pokretanja školskog kluba.">A seminar on using debate in class, plus help with starting a school club.</p><i aria-hidden="true">↗</i></a>
+<a class="path" href="#support"><h3 data-sr="Partneri i podržavaoci">Partners and supporters</h3><p data-sr="Donacije i sponzorstva pomažu timovima da otputuju na međunarodna prvenstva.">Donations and sponsorship help teams travel to international championships.</p><i aria-hidden="true">↗</i></a>
+</div>
+</section>
+
+<section class="hall"><svg data-par="0.22" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 600V250a90 90 0 0 1 180 0V600Z" fill="#fff" opacity=".045"/><path d="M300 600V250a90 90 0 0 1 180 0V600Z" fill="#fff" opacity=".045"/><path d="M540 600V250a90 90 0 0 1 180 0V600Z" fill="#fff" opacity=".045"/><path d="M780 600V250a90 90 0 0 1 180 0V600Z" fill="#fff" opacity=".045"/><path d="M1020 600V250a90 90 0 0 1 180 0V600Z" fill="#fff" opacity=".045"/><path d="M1260 600V250a90 90 0 0 1 180 0V600Z" fill="#fff" opacity=".045"/></svg><svg data-par="0.1" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(80 470) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(208 484) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(336 498) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(464 470) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(592 484) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(720 498) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(848 470) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(976 484) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1104 498) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1232 470) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1360 484) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1488 498) scale(0.72)" fill="#124355"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g></svg><svg data-par="0.02" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f5c116"><path d="M640 90 420 700H1020L800 90Z" opacity=".13"/></g><g fill="#f3f7f8"><circle cx="716" cy="296" r="40"/><path d="M652 470c0-90 24-130 64-130s64 40 64 130v60H652Z"/><path d="M762 384l112-84 18 24-102 100Z"/><circle cx="888" cy="304" r="15"/></g><path d="M640 450h170l-24 230H664Z" fill="#f5c116"/><rect x="624" y="434" width="202" height="28" rx="14" fill="#fff"/></svg><svg data-par="-0.12" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(20 650) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(250 680) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(480 650) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(710 680) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(940 650) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1170 680) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1400 650) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g><g transform="translate(1630 680) scale(1.35)" fill="#06161d"><circle cx="0" cy="0" r="34"/><path d="M-66 150C-66 70-40 40 0 40S66 70 66 150V420H-66Z"/></g></svg><figure class="ph " data-par=".12"><div class="crop"><img src="images/p01.jpg" alt="A speaker at the podium in a lecture hall" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Govornik za govornicom u amfiteatru">A speaker at the podium in a lecture hall</figcaption></figure><h2 data-sr="Imaš oko sedam minuta.">You get about seven minutes.</h2><p data-sr="Skoro svi imaju tremu prvi put. Na nedeljnim radionicama se navikneš.">Nearly everyone is nervous the first time. Weekly workshops are where you get used to it.</p></section>
+<style>
+.story{margin:clamp(70px,10vw,130px) clamp(10px,2vw,24px) 0;background:var(--ink);color:var(--white);border-radius:var(--r);padding:clamp(40px,6vw,80px) var(--pad)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1280px;margin:36px auto 0;align-items:start}
+.stage{position:sticky;top:100px;background:#123a4b;border-radius:var(--r);padding:22px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team{border-radius:var(--r2);background:#0c2b38;padding:14px}.team h4{font:600 14px/1.2 var(--b);margin-bottom:12px}
+.seats{display:flex;gap:10px}.seat{flex:1;min-height:56px;border-radius:99px;border:2px solid #7ea6b5;background:none;color:var(--white);font:800 20px var(--d);transition:background .3s,transform .3s}
+.seat[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink);transform:scale(1.06)}
+.now{margin-top:16px;min-height:5.2em}.now b{display:block;font:800 1.5rem/1.1 var(--d);color:var(--sun)}
+.steps{list-style:none;display:grid;gap:14px}.steps li{border-radius:var(--r2);border:1.5px solid #2e5668;padding:26px;min-height:190px;cursor:pointer}.steps li.on{background:var(--teal);border-color:var(--teal)}.steps h3{margin-bottom:8px}
+@media (max-width:860px){.sgrid{grid-template-columns:1fr;gap:16px}.stage{top:84px;z-index:3;padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.35)}.team{padding:8px}.team h4{margin-bottom:6px;font-size:12px}.seat{min-height:40px;font-size:16px}.now{min-height:4.6em;font-size:14px;line-height:1.45;margin-top:10px}.now b{font-size:1.1rem}.steps li{min-height:150px;padding:20px}}
+</style>
+<section class="story">
+<h2 data-sr="Kako teče debata">How a debate runs</h2>
+<p data-sr="U britanskom parlamentarnom formatu smenjuju se četiri tima sa po dva govornika. Skroluj kroz govore ili dodirni mesto.">In the British Parliamentary format, four teams of two take turns. Scroll through the speeches or tap a seat.</p>
+<div class="sgrid">
+<div class="stage">
+<div class="teams">
+<div class="team"><h4 data-sr="Prva vlada">Opening government</h4><div class="seats"><button class="seat" data-i="0" aria-pressed="true">1</button><button class="seat" data-i="2" aria-pressed="false">3</button></div></div>
+<div class="team"><h4 data-sr="Prva opozicija">Opening opposition</h4><div class="seats"><button class="seat" data-i="1" aria-pressed="false">2</button><button class="seat" data-i="3" aria-pressed="false">4</button></div></div>
+<div class="team"><h4 data-sr="Druga vlada">Closing government</h4><div class="seats"><button class="seat" data-i="4" aria-pressed="false">5</button><button class="seat" data-i="6" aria-pressed="false">7</button></div></div>
+<div class="team"><h4 data-sr="Druga opozicija">Closing opposition</h4><div class="seats"><button class="seat" data-i="5" aria-pressed="false">6</button><button class="seat" data-i="7" aria-pressed="false">8</button></div></div>
+</div>
+<p class="now" id="now" aria-live="polite"><b>Prime Minister</b>Sets up the debate and makes the first case.</p>
+</div>
+<ol class="steps" id="steps">
+<li class="on"><h3 data-sr="1. Premijer">1. Prime Minister</h3><p data-sr="Postavlja debatu i iznosi prvi slučaj.">Sets up the debate and makes the first case.</p></li>
+<li><h3 data-sr="2. Lider opozicije">2. Leader of the Opposition</h3><p data-sr="Odgovara i iznosi razloge protiv.">Answers back and gives the reasons against.</p></li>
+<li><h3 data-sr="3. Zamenik premijera">3. Deputy Prime Minister</h3><p data-sr="Brani slučaj vlade, produbljuje ga i napada argumente opozicije.">Defends the government case, deepens it and attacks the reply.</p></li>
+<li><h3 data-sr="4. Zamenik lidera opozicije">4. Deputy Leader of the Opposition</h3><p data-sr="Pobija vladu i razrađuje slučaj opozicije.">Rebuts the government and builds out the opposition case.</p></li>
+<li><h3 data-sr="5. Član vlade">5. Member of Government</h3><p data-sr="Uvodi ekstenziju: argument ili analizu koja se do sada nije čula.">Brings an extension: an argument or analysis nobody has made yet.</p></li>
+<li><h3 data-sr="6. Član opozicije">6. Member of Opposition</h3><p data-sr="Donosi novu analizu za opozicionu stranu.">Brings new analysis for the opposition side.</p></li>
+<li><h3 data-sr="7. Zaključni govornik vlade">7. Government Whip</h3><p data-sr="Sumira glavne sukobe iz ugla vlade.">Sums up the main clashes from the government side.</p></li>
+<li><h3 data-sr="8. Zaključni govornik opozicije">8. Opposition Whip</h3><p data-sr="Ima poslednju reč i sumira za opoziciju.">Gets the last word and sums up for the opposition.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap"><h2 data-sr="Argument u četiri dela">Build an argument in four parts</h2><div class="arg"><ol class="parts"><li><b data-sr="Teza">Claim</b><span data-sr="Jedna rečenica koja najavljuje šta dokazuješ.">One sentence that says what you will prove.</span><em data-sr="Škola treba da počinje kasnije.">Schools should start later.</em></li><li><b data-sr="Analiza">Analysis</b><span data-sr="Objašnjenje zašto teza stoji.">The reasoning that shows why the claim holds.</span><em data-sr="Umorni učenici manje upijaju na prvom času.">Tired students take in less of the first lesson.</em></li><li><b data-sr="Primer">Example</b><span data-sr="Aktuelan, istorijski ili statistički primer.">Something current, historical or statistical that backs it up.</span><em data-sr="Uporedi kako tvoj razred radi u 8 i u 11.">Compare how your own class works at 8:00 and at 11:00.</em></li><li><b data-sr="Uticaj">Impact</b><span data-sr="Zašto je to važno za temu o kojoj se odlučuje.">Why it matters for the decision in front of the room.</span><em data-sr="Kasniji početak uticao bi na sve učenike u školi.">A later start would affect every pupil in the school.</em></li></ol><figure class="ph wide" data-par=".08"><div class="crop"><img src="images/p24.jpg" alt="A debater mid-speech, with the trophies in front" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Debater tokom govora, ispred njega pehari">A debater mid-speech, with the trophies in front</figcaption></figure></div></section>
+<section class="wall"><h2 data-sr="Iz arhive">From the archive</h2><p data-sr="Fotografije sa projekata organizacije tokom godina.">Photos from the organisation’s projects over the years.</p><div class="cols3"><div data-par="0.1"><figure class="ph wide"><div class="crop"><img src="images/p22.jpg" alt="A Past2Present4Future discussion" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Diskusija na projektu Past2Present4Future">A Past2Present4Future discussion</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p13.jpg" alt="Demolizam on the square" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Demolizam na trgu">Demolizam on the square</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p17.jpg" alt="At the Anne Frank exhibition" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Na izložbi o Ani Frank">At the Anne Frank exhibition</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p09.jpg" alt="European School of Debate workshop" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Radionica Evropske škole debate">European School of Debate workshop</figcaption></figure></div><div data-par="-0.06"><figure class="ph sq"><div class="crop"><img src="images/p11.jpg" alt="European School of Debate" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Evropska škola debate">European School of Debate</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p18.jpg" alt="A guided tour of the exhibition" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Vođenje kroz izložbu">A guided tour of the exhibition</figcaption></figure><figure class="ph wide"><div class="crop"><img src="images/p05.jpg" alt="The Past2Present4Future group" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Grupa projekta Past2Present4Future">The Past2Present4Future group</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p15.jpg" alt="Cards from the Demolizam game" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Kartice iz igre Demolizam">Cards from the Demolizam game</figcaption></figure></div><div data-par="0.14"><figure class="ph sq"><div class="crop"><img src="images/p08.jpg" alt="Certificates, European School of Debate" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Dodela diploma, Evropska škola debate">Certificates, European School of Debate</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p20.jpg" alt="Building a history timeline" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Izrada istorijske lente">Building a history timeline</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p12.jpg" alt="Demolizam in public" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Demolizam u javnom prostoru">Demolizam in public</figcaption></figure><figure class="ph wide"><div class="crop"><img src="images/p06.jpg" alt="Filming Past2Present4Future" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Snimanje filma Past2Present4Future">Filming Past2Present4Future</figcaption></figure></div><div data-par="-0.1"><figure class="ph sq"><div class="crop"><img src="images/p10.jpg" alt="Listening to a workshop" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Slušanje radionice">Listening to a workshop</figcaption></figure><figure class="ph wide"><div class="crop"><img src="images/p04.jpg" alt="A memorial visit" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Poseta spomeniku">A memorial visit</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p19.jpg" alt="A history project workshop" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Radionica istorijskog projekta">A history project workshop</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p16.jpg" alt="Photographing the Anne Frank panel" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Fotografisanje panela o Ani Frank">Photographing the Anne Frank panel</figcaption></figure></div></div></section>
+<section class="season"><h2 data-sr="Sezona turnira">The tournament season</h2><p data-sr="Uobičajeni termini. Datume sledećih izdanja proverite sa organizacijom.">Usual timing. Check next dates with the organisation.</p>
+<ul class="film" id="film" tabindex="0" aria-label="Tournaments"><li class="poster" style="background:#17647f;color:#fff"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="0" cy="0" r="3" fill="#fff" opacity=".8"/><circle cx="97" cy="59" r="5" fill="#fff" opacity=".8"/><circle cx="194" cy="118" r="7" fill="#fff" opacity=".8"/><circle cx="291" cy="177" r="9" fill="#fff" opacity=".8"/><circle cx="88" cy="236" r="11" fill="#fff" opacity=".8"/><circle cx="185" cy="295" r="3" fill="#fff" opacity=".8"/><circle cx="282" cy="54" r="5" fill="#fff" opacity=".8"/><circle cx="79" cy="113" r="7" fill="#fff" opacity=".8"/><circle cx="176" cy="172" r="9" fill="#fff" opacity=".8"/><circle cx="273" cy="231" r="11" fill="#fff" opacity=".8"/><circle cx="70" cy="290" r="3" fill="#fff" opacity=".8"/><circle cx="167" cy="49" r="5" fill="#fff" opacity=".8"/><circle cx="264" cy="108" r="7" fill="#fff" opacity=".8"/><circle cx="61" cy="167" r="9" fill="#fff" opacity=".8"/><circle cx="158" cy="226" r="11" fill="#fff" opacity=".8"/><circle cx="255" cy="285" r="3" fill="#fff" opacity=".8"/><circle cx="52" cy="44" r="5" fill="#fff" opacity=".8"/><circle cx="149" cy="103" r="7" fill="#fff" opacity=".8"/><circle cx="246" cy="162" r="9" fill="#fff" opacity=".8"/><circle cx="43" cy="221" r="11" fill="#fff" opacity=".8"/><circle cx="140" cy="280" r="3" fill="#fff" opacity=".8"/><circle cx="237" cy="39" r="5" fill="#fff" opacity=".8"/><circle cx="34" cy="98" r="7" fill="#fff" opacity=".8"/><circle cx="131" cy="157" r="9" fill="#fff" opacity=".8"/><circle cx="228" cy="216" r="11" fill="#fff" opacity=".8"/><circle cx="25" cy="275" r="3" fill="#fff" opacity=".8"/><circle cx="122" cy="34" r="5" fill="#fff" opacity=".8"/><circle cx="219" cy="93" r="7" fill="#fff" opacity=".8"/><circle cx="16" cy="152" r="9" fill="#fff" opacity=".8"/><circle cx="113" cy="211" r="11" fill="#fff" opacity=".8"/><circle cx="210" cy="270" r="3" fill="#fff" opacity=".8"/><circle cx="7" cy="29" r="5" fill="#fff" opacity=".8"/><circle cx="104" cy="88" r="7" fill="#fff" opacity=".8"/><circle cx="201" cy="147" r="9" fill="#fff" opacity=".8"/><circle cx="298" cy="206" r="11" fill="#fff" opacity=".8"/><circle cx="95" cy="265" r="3" fill="#fff" opacity=".8"/><circle cx="192" cy="24" r="5" fill="#fff" opacity=".8"/><circle cx="289" cy="83" r="7" fill="#fff" opacity=".8"/><circle cx="86" cy="142" r="9" fill="#fff" opacity=".8"/><circle cx="183" cy="201" r="11" fill="#fff" opacity=".8"/></svg><div style="position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#17647f 45%)"></div><b>Decembarac</b><span data-sr="Sredina decembra, Pravni fakultet. Za početnike.">Mid-December, Faculty of Law. For beginners.</span></li><li class="poster" style="background:#f5c116;color:#0c2b38"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="250" r="30" fill="none" stroke="#0c2b38" stroke-width="12"/><circle cx="105" cy="208" r="37" fill="none" stroke="#0c2b38" stroke-width="12"/><circle cx="150" cy="166" r="44" fill="none" stroke="#0c2b38" stroke-width="12"/><circle cx="195" cy="124" r="51" fill="none" stroke="#0c2b38" stroke-width="12"/><circle cx="240" cy="82" r="58" fill="none" stroke="#0c2b38" stroke-width="12"/></svg><div style="position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#f5c116 45%)"></div><b>Monopol</b><span data-sr="April, Ekonomski fakultet.">April, Faculty of Economics.</span></li><li class="poster" style="background:#0c2b38;color:#fff"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="230" cy="90" r="20" fill="none" stroke="#f5c116" stroke-width="9"/><circle cx="230" cy="90" r="54" fill="none" stroke="#f5c116" stroke-width="9"/><circle cx="230" cy="90" r="88" fill="none" stroke="#f5c116" stroke-width="9"/><circle cx="230" cy="90" r="122" fill="none" stroke="#f5c116" stroke-width="9"/><circle cx="230" cy="90" r="156" fill="none" stroke="#f5c116" stroke-width="9"/><circle cx="230" cy="90" r="190" fill="none" stroke="#f5c116" stroke-width="9"/><circle cx="230" cy="90" r="224" fill="none" stroke="#f5c116" stroke-width="9"/></svg><div style="position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0c2b38 45%)"></div><b>Deni Krejn</b><span data-sr="Maj, Fakultet političkih nauka.">May, Faculty of Political Sciences.</span></li><li class="poster" style="background:#d3e9f0;color:#0c2b38"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H150V400H0Z" fill="#f5c116"/><circle cx="150" cy="150" r="96" fill="#f3f7f8"/><path d="M150 54a96 96 0 0 1 0 192Z" fill="#0c2b38"/></svg><div style="position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#d3e9f0 45%)"></div><b>Middle Man</b><span data-sr="Na engleskom, Fakultet organizacionih nauka.">In English, Faculty of Organizational Sciences.</span></li><li class="poster" style="background:#c4431f;color:#fff"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="150" cy="140" rx="120" ry="120" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="150" cy="140" rx="88" ry="120" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="150" cy="140" rx="52" ry="120" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="150" cy="140" rx="16" ry="120" fill="none" stroke="#fff" stroke-width="3"/><path d="M46 80H254" stroke="#fff" stroke-width="3"/><path d="M30 140H270" stroke="#fff" stroke-width="3"/><path d="M46 200H254" stroke="#fff" stroke-width="3"/></svg><div style="position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#c4431f 45%)"></div><b>Belgrade Open</b><span data-sr="Međunarodni turnir na Pravnom fakultetu.">International, at the Faculty of Law.</span></li><li class="poster" style="background:#f5c116;color:#fff"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="150" r="90" fill="#c4431f"/><path d="M0 190q40-22 75 0t75 0t75 0t75 0V400H0Z" fill="#17647f"/><path d="M0 220q40-22 75 0t75 0t75 0t75 0V400H0Z" fill="#124f66"/><path d="M0 250q40-22 75 0t75 0t75 0t75 0V400H0Z" fill="#0c2b38"/></svg><b>Summer camp</b><span data-sr="Obuka koja se završava turnirom.">Training that ends with a tournament.</span></li></ul>
+<div class="filmnav"><button data-film="-1" aria-label="Previous tournament">←</button><button data-film="1" aria-label="Next tournament">→</button></div></section>
+<style>
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:36px}
+.card{border-radius:var(--r);padding:clamp(26px,3.5vw,44px);background:var(--white);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.card.teal{background:var(--teal);color:var(--white)}.card.sky{background:var(--sky)}.card.sun{background:var(--sun)}.card.ink{background:var(--ink);color:var(--white)}
+.big{font:800 clamp(5rem,13vw,11rem)/.85 var(--d);letter-spacing:-.05em}
+@media (max-width:800px){.duo{grid-template-columns:1fr}}
+</style>
+<section class="wrap champ"><div class="ghost" aria-hidden="true" data-par="0.3">2026</div>
+<h2 data-sr="Studenti iz Beograda imaju dve svetske titule">Belgrade students hold two world titles</h2>
+<div class="duo">
+<div class="card teal"><div class="big">2×</div><h3 data-sr="ESL i EFL šampioni u Sofiji">ESL and EFL champions in Sofia</h3><p data-sr="Univerzitet u Beogradu osvojio je obe kategorije i u Vijetnamu 2024.">The University of Belgrade also won both categories in Vietnam in 2024.</p><a class="btn" href="#tournaments" data-sr="Upoznaj šampione">Meet the champions</a></div>
+<div class="card sun"><h3>Ottawa Worlds 2027</h3><div class="big">27</div><p data-sr="Počinje 27. decembra 2026. i traje do 4. januara 2027.">Starts 27 December 2026 and runs to 4 January 2027.</p><a class="btn line" href="https://www.worlddebating.org/" data-sr="O prvenstvu">About the championship</a></div>
+</div>
+</section>
+<section class="wrap" id="members-teaser">
+<div class="card ink" style="border-radius:var(--r)">
+<h2 data-sr="Prostor za članove i alumniste">A place for members and alumni</h2>
+<p data-sr="Članovi, debateri, alumnisti, treneri, tab tim i uži tim imaju svoj deo. Ovo je maketa sa izmišljenim podacima, na engleskom.">Members, debaters, alumni, trainers, the tab team and the core team each get their own area. This is a mock-up with invented data.</p>
+<a class="btn go" href="portal.html" data-sr="Prijavi se">Log in</a>
+</div></section>
+</div>
+
+<style>
+.page-head{padding:clamp(56px,9vw,120px) var(--pad) 0;max-width:1448px;margin:auto}.page-head h1{font-size:clamp(2.9rem,8vw,6.6rem);line-height:.96;max-width:14ch}.page-head p{font-size:1.2rem;margin-top:22px;color:var(--muted)}
+.body{padding:44px var(--pad) 0;max-width:1448px;margin:auto}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.card ul{padding-left:20px}.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;background:var(--white);border-radius:var(--r2);padding:22px 26px}.row b{font:800 1.4rem/1.2 var(--d);color:var(--teal)}
+a.card{text-decoration:none;transition:transform .2s}a.card:hover{transform:translateY(-4px)}a.card em{font-style:normal;font-weight:700;text-decoration:underline;margin-top:auto}
+details{background:var(--white);border-radius:var(--r2);padding:4px 24px;margin-top:10px}summary{font-weight:700;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}summary::after{content:"+";font-size:26px}details[open] summary::after{content:"−"}details p{padding-bottom:18px}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mail code{font:700 1.05rem var(--b);user-select:all}
+h2.sub{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:56px 0 10px}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:6px}}
+</style>
+
+<div class="view" data-view="start" hidden>
+<div class="page-head"><h1 data-sr="Počni da debatuješ">Start debating</h1><p data-sr="Postoji kurs za studente i poseban program za srednjoškolce.">There is a course for university students and a separate programme for high schools.</p></div>
+<div class="body"><div class="cols">
+<div class="card"><h3 data-sr="Debatni klubovi">University debate clubs</h3><p data-sr="Osnovni kurs, pa srednji i napredni. Klubovi rade na ovim fakultetima:">Start with the introductory course, then move to intermediate and advanced. Clubs meet at:</p><ul><li data-sr="Pravni fakultet">Faculty of Law</li><li data-sr="Fakultet političkih nauka">Faculty of Political Sciences</li><li data-sr="Ekonomski fakultet">Faculty of Economics</li><li data-sr="Fakultet organizacionih nauka">Faculty of Organizational Sciences</li><li data-sr="Filozofski fakultet">Faculty of Philosophy</li></ul></div>
+<div class="card sky"><h3 data-sr="Srednjoškolski program">High school programme</h3><p data-sr="Postoji od 2010. Termini sledećeg upisa još nisu potvrđeni, pa piši i pitaj.">Running since 2010. The next intake dates aren’t confirmed yet, so write and ask.</p><div class="mail"><a class="btn" href="mailto:office@ok.org.rs?subject=Debate%20programme" data-sr="Pitaj o upisu">Ask about joining</a><code>office@ok.org.rs</code></div></div>
+</div>
+<h2 class="sub" data-sr="Pre prvog govora">Before your first speech</h2>
+<details><summary data-sr="Da li mi treba iskustvo?">Do I need experience?</summary><p data-sr="Ne. Osnovni program je za početnike.">No. The introductory programme is for beginners.</p></details>
+<details><summary data-sr="Na kom jeziku se uči?">Which language is it taught in?</summary><p data-sr="Početni kurs je na srpskom, a srednji na engleskom.">The beginner course is in Serbian and the intermediate course is in English.</p></details>
+<details><summary data-sr="Kada počinje sledeći kurs?">When does the next course begin?</summary><p data-sr="Raspored još nije objavljen. Piši na office@ok.org.rs i pitaj za termin, cenu i mesto.">No schedule is published yet. Email office@ok.org.rs about dates, fees and location.</p></details>
+</div></div>
+
+<style>
+.dates{display:grid;gap:12px}.date{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--white);border-radius:var(--r2);padding:22px 26px}.date time{font:800 1.5rem/1.1 var(--d);color:var(--teal)}.date .tag{display:inline-block;background:var(--sun);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.sform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;background:var(--white);border-radius:var(--r);padding:clamp(22px,3vw,36px);margin-top:14px}.sform>*{grid-column:1/-1}.sform label.half{grid-column:auto}.sform label{display:grid;gap:5px;font-weight:600;font-size:15px}.sform label.check{display:flex;gap:12px;align-items:flex-start;font-weight:400}.sform input:not([type=checkbox]),.sform textarea{font:inherit;min-height:50px;border:1.5px solid #8aa5af;border-radius:14px;padding:10px 14px;width:100%;color:var(--ink);background:#fff}.sform input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}.sform .err{color:#a8321a;font-weight:700}
+@media (max-width:760px){.date{grid-template-columns:1fr;gap:8px}}
+</style>
+<div class="view" data-view="dates" hidden>
+<div class="page-head"><h1 data-sr="Termini i prijava">Dates and sign-up</h1></div>
+<div class="body"><div id="dates" aria-live="polite"></div><h2 class="sub" data-sr="Vesti">News</h2><div id="newslist" class="rows"></div></div></div>
+
+<div class="view" data-view="tournaments" hidden>
+<div class="page-head"><h1 data-sr="Turniri i rezultati">Tournaments and results</h1></div>
+<div class="body"><div class="cols">
+<div class="card teal"><h3>Sofia 2026, ESL</h3><p><b>Strahinja Batanjski &amp; Obrad Kostić</b></p><p data-sr="Svetski prvaci, engleski kao drugi jezik.">World champions, English as a second language.</p></div>
+<div class="card ink"><h3>Sofia 2026, EFL</h3><p><b>Katarina Lazić &amp; Novak Čelebić</b></p><p data-sr="Svetski prvaci, engleski kao strani jezik.">World champions, English as a foreign language.</p></div>
+<div class="card sun"><h3>Vietnam 2024, ESL &amp; EFL</h3><p data-sr="Dve svetske titule, uz ekipu u otvorenom finalu.">Two world titles, plus a team in the open final.</p></div>
+</div>
+<h2 class="sub" data-sr="Domaći turniri">Home tournaments</h2><p data-sr="Uobičajeni termini. Datumi narednih izdanja nisu potvrđeni.">Usual timing. Dates for the next editions aren’t confirmed.</p>
+<div class="rows">
+<div class="row"><b>Decembarac</b><span data-sr="Sredinom decembra na Pravnom fakultetu, za polaznike početnog kursa.">Mid-December at the Faculty of Law, for students on the beginner course.</span></div>
+<div class="row"><b>Monopol</b><span data-sr="April, Ekonomski fakultet.">April, Faculty of Economics.</span></div>
+<div class="row"><b>Deni Krejn</b><span data-sr="Maj, Fakultet političkih nauka. Ima i posebno finale za početnike.">May, Faculty of Political Sciences. Includes a separate final for novices.</span></div>
+<div class="row"><b>Middle Man</b><span data-sr="Fakultet organizacionih nauka. Na engleskom, kao prelaz ka međunarodnim turnirima.">Faculty of Organizational Sciences. Held in English, as a step towards international tournaments.</span></div>
+<div class="row"><b>Belgrade Open</b><span data-sr="Pravni fakultet, uoči Evropskog prvenstva. Oko 150 učesnika iz celog sveta.">Faculty of Law, just before the European Championship. About 150 participants from around the world.</span></div>
+<div class="row"><b data-sr="Letnji kamp">Summer camp</b><span data-sr="Intenzivna obuka uz radionice o ekonomiji, feminizmu, međunarodnim odnosima i geopolitici, pa turnir.">Intensive training with workshops on economics, feminism, international relations and geopolitics, then a tournament.</span></div>
+</div></div></div>
+
+<div class="view" data-view="schools" hidden>
+<div class="page-head"><h1 data-sr="Debata za škole">Debate for schools</h1><p data-sr="Nastavnici mogu da je primene na gradivo koje već predaju.">Teachers can use it with material that is already in the curriculum.</p></div>
+<div class="body"><div class="cols">
+<div class="card"><h3 data-sr="Primena debate kao nastavnog metoda">Debate as a teaching method</h3><p data-sr="Seminar za nastavnike koji organizacija navodi kao akreditovan od strane Zavoda za unapređivanje obrazovanja i vaspitanja. Pitajte za aktuelnu akreditaciju.">A teacher seminar the organisation lists as accredited by Serbia’s Institute for the Improvement of Education. Ask for current accreditation details.</p></div>
+<div class="card sky"><h3 data-sr="Debata u vašoj školi">Debate in your school</h3><p data-sr="Pišite nam o školi, uzrastu učenika i ciljevima.">Tell us about your school, your students’ ages and your goals.</p><div class="mail"><a class="btn" href="mailto:office@ok.org.rs?subject=School%20programme" data-sr="Pošaljite upit">Send an enquiry</a><code>office@ok.org.rs</code></div></div>
+</div><h2 class="sub" data-sr="Šta nastavnici uče">What teachers learn</h2><div class="arg"><ol class="parts"><li><b data-sr="Kako debata funkcioniše">How debating works</b><span data-sr="Izgradnja i pobijanje argumenata, priprema slučaja, formati, pravila i suđenje.">Building and rebutting arguments, preparing a case, formats, rules and judging.</span></li><li><b data-sr="Primena na času">Using it in lessons</b><span data-sr="Pronalaženje gradiva pogodnog za debatu i pokretanje školskog debatnog kluba.">Finding topics in the curriculum that suit debate, and starting a school debate club.</span></li><li><b data-sr="Posle seminara">Staying in touch</b><span data-sr="Nastavnici razmenjuju iskustva i traže savete od trenera.">Teachers swap experience and ask the trainers for advice.</span></li></ol><figure class="ph wide"><div class="crop"><img src="images/p09.jpg" alt="European School of Debate workshop" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Radionica Evropske škole debate">European School of Debate workshop</figcaption></figure></div></div></div>
+
+<div class="view" data-view="resources" hidden>
+<div class="page-head"><h1 data-sr="Priručnici i vodiči">Handbooks and guides</h1></div>
+<div class="body"><p data-sr="Sve je besplatno, uglavnom na srpskom.">Everything here is free. Most of it is in Serbian.</p>
+<div class="cols" style="margin-top:20px">
+<a class="card sun" href="https://projekti.ok.org.rs/wp-content/uploads/2026/02/Debatni-prirucnik_-Radionice-za-pocetnicki-kurs-debate.pdf"><h3 data-sr="Početnički kurs">Beginner course handbook</h3><p data-sr="Radionice korak po korak.">Step-by-step workshops.</p><em>PDF ↗</em></a>
+<a class="card" href="https://projekti.ok.org.rs/wp-content/uploads/2026/02/Organizacioni-prirucnik_-Kako-osnovati-i-voditi-debatni-klub.pdf"><h3 data-sr="Kako voditi klub">How to run a club</h3><p data-sr="Za nastavnike, omladinske radnike i učenike.">For teachers, youth workers and students.</p><em>PDF ↗</em></a>
+<a class="card" href="https://projekti.ok.org.rs/wp-content/uploads/2026/02/Recnik-pojmova.pdf"><h3 data-sr="Rečnik pojmova">Glossary</h3><p data-sr="Osnovni debatni pojmovi.">Core debate terms.</p><em>PDF ↗</em></a>
+<a class="card" href="https://ok.org.rs/o-debati/"><h3 data-sr="Šta je debata?">What is debate?</h3><em data-sr="Pročitaj ↗">Read ↗</em></a>
+<a class="card" href="https://ok.org.rs/ostali-formati-debate/"><h3 data-sr="Drugi formati">Other formats</h3><em data-sr="Pročitaj ↗">Read ↗</em></a>
+</div><h2 class="sub" data-sr="Pet formata, uporedo">Five formats compared</h2><div class="tbl"><table><thead><tr><th data-sr="Format">Format</th><th data-sr="Ko govori">Who speaks</th><th data-sr="Po čemu se razlikuje">What sets it apart</th></tr></thead><tbody><tr><th data-sr="Britanski parlamentarni">British Parliamentary</th><td data-sr="4 tima po 2">4 teams of 2</td><td data-sr="Format u kome debatuju klubovi OK.">The format OK’s clubs use.</td></tr><tr><th data-sr="World Schools">World Schools</th><td data-sr="2 tima, 3 govornika + 1 rezerva">2 teams of 3 speakers + 1 reserve</td><td data-sr="Za srednjoškolce. Tri govora od 8 minuta i jedan od 4 po strani.">For high schools. Three 8-minute speeches and one of 4 minutes per side.</td></tr><tr><th data-sr="Karl Poper">Karl Popper</th><td data-sr="Timovi od 3">Teams of 3</td><td data-sr="Timovi istražuju obe strane problema.">Teams research both sides of the issue.</td></tr><tr><th data-sr="Američki parlamentarni">American Parliamentary</th><td data-sr="2 tima po 2">2 teams of 2</td><td data-sr="Premijer i lider opozicije govore po dva puta.">The prime minister and opposition leader each speak twice.</td></tr><tr><th data-sr="Kongresna debata">Congressional</th><td data-sr="Škole kao zakonodavci">Schools as legislators</td><td data-sr="Škole predaju zamišljene zakone, pa ih brane ili pobijaju.">High schools submit mock bills, then argue for or against them.</td></tr></tbody></table></div>
+</div></div>
+
+<div class="view" data-view="projects" hidden>
+<div class="page-head"><h1 data-sr="Projekti">Projects</h1></div>
+<div class="body"><article class="proj"><div class="pics"></div><div><h3 data-sr="Classroom Reboot">Classroom Reboot</h3><p class="meta" data-sr="Novembar 2025 – septembar 2027, Erasmus+">November 2025 to September 2027, Erasmus+</p><p data-sr="Pomaže nastavnicima srednjih škola da debatu uvedu u redovnu nastavu. Učestvuju škole i debatne organizacije iz Srbije, Grčke, Hrvatske, Holandije i Slovenije, a koordinira Otvorena komunikacija.">Helps secondary school teachers bring debate into regular lessons in any subject. Schools and debate organisations from Serbia, Greece, Croatia, the Netherlands and Slovenia take part, with Open Communication coordinating.</p><p data-sr="Najmanje 60% učesnika treba da dođe iz škola kojima su ovakvi programi teže dostupni.">At least 60% of participants should come from schools where programmes like this are harder to reach.</p><a href="https://projekti.ok.org.rs/classroom-reboot/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"></div><div><h3 data-sr="YouthSpeakUp">YouthSpeakUp</h3><p class="meta" data-sr="Mart 2024 – mart 2026, Erasmus+">March 2024 to March 2026, Erasmus+</p><p data-sr="Tri priručnika, rečnik i deset kratkih video-lekcija o argumentaciji, pobijanju, javnom nastupu i suđenju. Partneri su Hrvatsko debatno društvo i IDEA.">Three handbooks, a glossary and ten short video lessons on argument, rebuttal, public speaking and judging. Made with the Croatian Debate Society and IDEA.</p><a href="https://projekti.ok.org.rs/youth-speak-up/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"></div><div><h3 data-sr="Voice of Vocation">Voice of Vocation</h3><p class="meta" data-sr="Debata u stručnim školama, Erasmus+">Debate in vocational schools, Erasmus+</p><p data-sr="85 nastavnika održalo je 326 časova, a materijale je ocenilo 1.605 učenika iz četiri zemlje. Učenici kažu:">85 teachers taught 326 lessons with the materials, and 1,605 students in four countries rated them. Here is what students reported:</p><div class="bars"><div><b>66%</b><i style="--v:66%"></i><span data-sr="primenjuje naučeno u svakodnevnom životu">could use what they learned in daily life</span></div><div><b>62%</b><i style="--v:62%"></i><span data-sr="napredovalo u pronalaženju i proveri informacija">improved at finding and checking information</span></div><div><b>55%</b><i style="--v:55%"></i><span data-sr="napredovalo u javnom nastupu">improved at public speaking</span></div></div><a href="https://projekti.ok.org.rs/voice-of-vocation/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"><figure class="ph sq"><div class="crop"><img src="images/p07.jpg" alt="A full chamber" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Puna sala">A full chamber</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p08.jpg" alt="Certificates, European School of Debate" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Dodela diploma, Evropska škola debate">Certificates, European School of Debate</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p09.jpg" alt="European School of Debate workshop" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Radionica Evropske škole debate">European School of Debate workshop</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p10.jpg" alt="Listening to a workshop" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Slušanje radionice">Listening to a workshop</figcaption></figure></div><div><h3 data-sr="Evropska škola debate">European School of Debate</h3><p class="meta" data-sr="Od 2013, sa EU info centrom">Since 2013, with the EU Info Centre</p><p data-sr="Srednjoškolci uče debatu i teme o Evropskoj uniji, pa debatuju u gradovima širom Srbije. Najbolji stižu do finala u Narodnoj skupštini.">High school students train in debate and learn about the European Union, then debate in towns across Serbia. The best reach a final in the National Assembly.</p><a href="https://ok.org.rs/evropska-skola-debate/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"><figure class="ph sq"><div class="crop"><img src="images/p05.jpg" alt="The Past2Present4Future group" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Grupa projekta Past2Present4Future">The Past2Present4Future group</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p06.jpg" alt="Filming Past2Present4Future" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Snimanje filma Past2Present4Future">Filming Past2Present4Future</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p22.jpg" alt="A Past2Present4Future discussion" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Diskusija na projektu Past2Present4Future">A Past2Present4Future discussion</figcaption></figure></div><div><h3 data-sr="Past2Present4Future">Past2Present4Future</h3><p class="meta" data-sr="2021, četiri zemlje">2021, four countries</p><p data-sr="Mladi iz Srbije, Nemačke, Bosne i Hercegovine i Hrvatske obišli su mesta sećanja, raspravljali o kulturi sećanja i snimili kratak dokumentarac sa nastavnom jedinicom.">Young people from Serbia, Germany, Bosnia and Herzegovina and Croatia visited memorial sites, argued about how we remember, and made a short documentary with a lesson plan.</p><a href="https://ok.org.rs/past2present4future/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"><figure class="ph sq"><div class="crop"><img src="images/p18.jpg" alt="A guided tour of the exhibition" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Vođenje kroz izložbu">A guided tour of the exhibition</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p16.jpg" alt="Photographing the Anne Frank panel" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Fotografisanje panela o Ani Frank">Photographing the Anne Frank panel</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p17.jpg" alt="At the Anne Frank exhibition" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Na izložbi o Ani Frank">At the Anne Frank exhibition</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p20.jpg" alt="Building a history timeline" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Izrada istorijske lente">Building a history timeline</figcaption></figure></div><div><h3 data-sr="Historija, istorija, povijest">History, Istorija, Povijest</h3><p class="meta" data-sr="Pokrenula Kuća Ane Frank 2015.">Started in 2015 by the Anne Frank House</p><p data-sr="Učenici su se obučavali da vode vršnjake kroz putujuću izložbu o Ani Frank. Otvorena je u Beogradu aprila 2016, a zatim je gostovala širom Srbije.">Students learned to guide their peers through a travelling Anne Frank exhibition. It opened in Belgrade in April 2016 and then toured towns across Serbia.</p><a href="https://ok.org.rs/historija-istorija-povijest/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"></div><div><h3 data-sr="Model Međunarodnog krivičnog suda">Model International Criminal Court</h3><p class="meta" data-sr="Partner od 2012.">Partner since 2012</p><p data-sr="Tokom pet dana učesnici su sudije, tužioci, branioci ili novinari u simulaciji suđenja po stvarnom slučaju.">Over five days, students act as judges, prosecutors, defence lawyers or reporters in a simulated trial based on a real case.</p><a href="https://ok.org.rs/model-medunarodnog-krivicnog-suda-micc/" data-sr="Više o projektu">More about the project</a></div></article>
+<article class="proj"><div class="pics"><figure class="ph sq"><div class="crop"><img src="images/p13.jpg" alt="Demolizam on the square" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Demolizam na trgu">Demolizam on the square</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p14.jpg" alt="Playing Demolizam outdoors" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Igranje Demolizma napolju">Playing Demolizam outdoors</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p12.jpg" alt="Demolizam in public" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Demolizam u javnom prostoru">Demolizam in public</figcaption></figure><figure class="ph sq"><div class="crop"><img src="images/p15.jpg" alt="Cards from the Demolizam game" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Kartice iz igre Demolizam">Cards from the Demolizam game</figcaption></figure></div><div><h3 data-sr="Demolizam">Demolizam</h3><p class="meta" data-sr="OK i Damad ga vode od januara 2013.">Run by OK and Damad since January 2013</p><p data-sr="Javna igra i sajt za prepoznavanje logičkih grešaka, demagogije i populizma, u Beogradu, Novom Sadu i Nišu.">A public game and website for spotting logical fallacies, demagoguery and populism, played in Belgrade, Novi Sad and Niš.</p><a href="https://ok.org.rs/demolizam/" data-sr="Više o projektu">More about the project</a></div></article>
+</div></div>
+
+<div class="view" data-view="about" hidden>
+<div class="page-head"><h1 data-sr="Debata u Beogradu od 1997.">Debating in Belgrade since 1997</h1><p data-sr="Osnovali su nas studenti i profesori Univerziteta u Beogradu, po ugledu na evropske debatne klubove.">Founded by students and professors of the University of Belgrade, inspired by European debate clubs.</p></div>
+<div class="body"><div class="rows">
+<div class="row"><b>1997</b><span data-sr="Osnovana mreža.">The network is founded.</span></div>
+<div class="row"><b>2010</b><span data-sr="Počinje srednjoškolski program.">The high school programme begins.</span></div>
+<div class="row"><b>2012</b><span data-sr="Beograd domaćin Evropskog univerzitetskog prvenstva.">Belgrade hosts the European Universities Debating Championship.</span></div>
+<div class="row"><b>2024</b><span data-sr="Dve svetske titule u Vijetnamu.">Two world titles in Vietnam.</span></div>
+<div class="row"><b>2026</b><span data-sr="Dve svetske titule u Sofiji.">Two world titles in Sofia.</span></div>
+</div><h2 class="sub" data-sr="Rezultati u inostranstvu">Results abroad</h2><p data-sr="Debateri OK osvajali su turnire ili beležili zapažene rezultate u Beču, Moskvi, Splitu, Berlinu, Zagrebu, Budimpešti, Klužu, Sofiji i Parizu, kao i na Oksfordu i Kembridžu.">OK’s debaters have won or placed well at tournaments in Vienna, Moscow, Split, Berlin, Zagreb, Budapest, Cluj, Sofia and Paris, and at Oxford and Cambridge.</p><div style="margin-top:28px"><figure class="ph wide"><div class="crop"><img src="images/p02.jpg" alt="A packed hall, seen from the balcony" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption data-sr="Puna sala, pogled sa balkona">A packed hall, seen from the balcony</figcaption></figure></div></div></div>
+
+<div class="view" data-view="support" hidden>
+<div class="page-head"><h1 data-sr="Podržite debatere">Support the debaters</h1><p data-sr="Odlazak na Svetsko prvenstvo u Vijetnamu zavisio je od donatora i sponzora.">Travel to the World Championship in Vietnam depended on donors and sponsors.</p></div>
+<div class="body"><div class="card sun"><h3 data-sr="Pitajte o sponzorstvu">Ask about sponsorship</h3><p data-sr="Pišite za aktuelne potrebe i načine doniranja. Ova strana namerno ne sadrži podatke za uplatu.">Write to ask about current needs and ways to give. This page deliberately carries no payment details.</p><div class="mail"><a class="btn line" href="mailto:office@ok.org.rs?subject=Support" data-sr="Pišite nam">Write to us</a><code>office@ok.org.rs</code></div></div></div></div>
+
+<div class="view" data-view="privacy" hidden>
+<div class="page-head"><h1 data-sr="Privatnost">Privacy</h1><p data-sr="Ovaj predlog ne koristi analitiku ni oglase. U pregledaču pamti izbor jezika i probne izmene termina i vesti. Fontovi se učitavaju sa Google Fonts.">This concept uses no analytics or ads. It remembers your language choice and any trial edits to dates and news, in your browser. Fonts load from Google Fonts.</p></div></div>
+</main>
+
+<style>
+footer{margin:clamp(70px,10vw,130px) clamp(10px,2vw,24px) 10px;background:var(--ink);color:var(--white);border-radius:var(--r);padding:clamp(36px,6vw,72px) var(--pad) 28px}
+footer h2{max-width:14ch}footer .links{display:flex;flex-wrap:wrap;gap:6px 24px;margin:34px 0}footer .links a{min-height:44px;display:inline-flex;align-items:center}footer small{display:block;font-size:13px;color:#b7d0da}
+</style>
+<footer>
+<h2 data-sr="Pišite nam">Write to us</h2>
+<button class="mode" id="mode" hidden>View the mobile version</button>
+<div class="links"><a href="mailto:office@ok.org.rs">office@ok.org.rs</a><a href="https://instagram.com/okdebate">Instagram</a><a href="https://www.facebook.com/ok.debate">Facebook</a><a href="https://www.youtube.com/user/OtvorenaKomunikacija">YouTube</a><a href="#privacy" data-sr="Privatnost">Privacy</a></div>
+<small data-sr="Predlog dizajna za Otvorenu komunikaciju. Nije zvanični sajt organizacije.">Design concept for Otvorena komunikacija. This is not the organisation’s official website.</small>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sr=false,m=0,side=null,at=0;
+const motions=[["This House would ban social media for under-16s.","Ovaj dom bi zabranio društvene mreže mlađima od 16 godina."],["This House would abolish homework in primary schools.","Ovaj dom bi ukinuo domaće zadatke u osnovnim školama."],["This House believes artificial intelligence does more good than harm.","Ovaj dom veruje da veštačka inteligencija donosi više koristi nego štete."],["This House would make voting compulsory.","Ovaj dom bi uveo obavezno glasanje."]];
+function drawMotion(){
+  $('#motion').textContent=motions[m][sr?1:0];
+  $('#count').textContent=sr?`Teza za vežbu ${m+1} od ${motions.length}`:`Practice motion ${m+1} of ${motions.length}`;
+  $$('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side));
+  $('#reply').textContent=side?(sr?`Sada smisli najjači argument ${side==='for'?'za':'protiv'}, pa jedan za drugu stranu.`:`Now find your strongest argument ${side}, then one for the other side.`):(sr?'Izaberi stranu. U pravoj debati ti je dodeljuju.':'Pick a side. In a real debate, it is picked for you.');
+}
+function speak(i){
+  at=i;const li=$$('#steps li');
+  li.forEach((e,k)=>e.classList.toggle('on',k===i));
+  $$('.seat').forEach(s=>s.setAttribute('aria-pressed',+s.dataset.i===i));
+  const n=$('#now');n.innerHTML='';const b=document.createElement('b');b.textContent=li[i].querySelector('h3').textContent.replace(/^\d\. /,'');n.append(b,li[i].querySelector('p').textContent);
+}
+function setLang(v){
+  sr=v;document.documentElement.lang=sr?'sr-Latn':'en';
+  $$('[data-sr]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=sr?e.dataset.sr:e.dataset.en});
+  const l=$('#lang');l.textContent=sr?'EN':'SR';l.setAttribute('aria-label',sr?'Switch to English':'Prebaci na srpski');
+  drawMotion();speak(at);dispatchEvent(new Event('ok-lang'));
+  try{localStorage.setItem('ok-lang',sr?'sr':'en')}catch(e){}
+}
+function closeMenu(){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+function route(){
+  const h=location.hash.slice(1);if(h==='main')return;
+  const v=$(`[data-view="${/^[a-z]+$/.test(h)?h:'home'}"]`)?(h||'home'):'home';
+  $$('.view').forEach(e=>e.hidden=e.dataset.view!==v);
+  $$('#nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  closeMenu();scrollTo({top:0,behavior:'instant'});
+}
+$('#lang').onclick=()=>setLang(!sr);
+$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+$('#next').onclick=()=>{m=(m+1)%motions.length;side=null;drawMotion()};
+$$('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;drawMotion()});
+$$('#steps li').forEach((li,i)=>li.onclick=()=>speak(i));
+$$('.seat').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;$$('#steps li')[i].scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});speak(i)});
+let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+  if($('[data-view=home]').hidden)return;
+  if(!calm&&scrollY<1400)$$('.waves svg').forEach(s=>s.style.transform=`translateX(${scrollY*s.dataset.speed*(innerWidth<700?.3:.6)}px)`.replace('NaN','0'));
+  const line=innerWidth<860?innerHeight*.72:innerHeight*.5,li=$$('#steps li'),box=$('#steps').getBoundingClientRect();
+  if(box.top<line&&box.bottom>line){let best=0;li.forEach((e,k)=>{if(e.getBoundingClientRect().top<line)best=k});if(best!==at)speak(best)}
+})},{passive:true});
+if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const el=x.target,n=+el.dataset.n,from=n>1900?n-30:0,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(n-from)*(1-(1-p)**3))+(el.dataset.s||'');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$('[data-n]').forEach(e=>io.observe(e))}
+addEventListener('hashchange',route);route();
+try{if(localStorage.getItem('ok-lang')==='sr')setLang(true)}catch(e){}
+
+let phone=false;const framed=parent!==window;
+function modeLabel(){$('#mode').textContent=phone?(sr?'Prikaži desktop verziju':'Back to the desktop version'):(sr?'Prikaži mobilnu verziju':'View the mobile version')}
+addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.ok!=='mode')return;phone=e.data.phone;$('#mode').hidden=!e.data.can;modeLabel()});
+$('#mode').onclick=()=>parent.postMessage({ok:'toggle'},'*');
+$('#lang').addEventListener('click',modeLabel);
+if(framed){parent.postMessage({ok:'ready'},'*');addEventListener('click',e=>{const a=e.target.closest('a[href^="http"],a[href^="mailto:"]');if(a){e.preventDefault();parent.postMessage({ok:'link',href:a.href},'*')}});addEventListener('hashchange',()=>parent.postMessage({ok:'hash',hash:location.hash},'*'))}
+$$('[data-film]').forEach(b=>b.onclick=()=>$('#film').scrollBy({left:360*b.dataset.film,behavior:calm?'auto':'smooth'}));
+function par(){if(calm)return;const k=innerWidth<700?.4:1;$$('[data-par]').forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.height)return;const d=Math.max(-600,Math.min(600,r.top+r.height/2-innerHeight/2));e.style.transform=`translate3d(0,${(-d*e.dataset.par*.5*k).toFixed(1)}px,0)`})}
+addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});addEventListener('resize',par);addEventListener('hashchange',par);par();
+addEventListener('load',()=>{const w=$('.wall');const t=()=>{if(w&&!w.querySelector('figure'))w.remove()};$$('.wall img').forEach(i=>{i.loading='eager';i.addEventListener('error',()=>setTimeout(t))});setTimeout(t,50)});
+</script>
+<script src="js/config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/site-dates.js"></script>
+</body>
+</html>
